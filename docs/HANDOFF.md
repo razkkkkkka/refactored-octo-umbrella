@@ -27,7 +27,7 @@ The owner works in small, testable increments, reads replies on a phone, and wan
 | 1.3 | Sign-up, email confirmation, sign-in, password reset, two-factor, account page |
 | 1.4 | Clinic creation, clinic switcher, navigation, clinic home, clinic settings (name) |
 
-66 unit and database tests and 47 browser tests passed on 24 Dec 2026.
+66 unit and database tests and 47 browser tests passed on 24 Dec 2026, locally and in CI on GitHub.
 
 **Not deployed anywhere.** The hosted Supabase project is empty; it was inspected and not changed.
 

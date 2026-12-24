@@ -113,7 +113,7 @@ Each is small enough to review alone and leaves the project working.
 
 **Fixed on the way:** the sidebar covered the page above 1100 px. Found by looking at screenshots; a test now measures it.
 
-**Not done:** migrations are not applied to the hosted project; that belongs to the first deployment. CI has not run.
+**Not done:** migrations are not applied to the hosted project; that belongs to the first deployment. CI ran on GitHub for the first time after this increment, and every step passed.
 
 **Known issues**
 - There is no limit yet on how many clinics one account can create (1.8).
