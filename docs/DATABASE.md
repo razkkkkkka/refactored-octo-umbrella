@@ -38,6 +38,7 @@ Status: **accepted, 24 Dec 2026**. PostgreSQL on Supabase. Phase 1 is built: `su
 ```sql
 app.orgs_with('customers.read')       -- organizations, organization-wide grants only
 app.orgs_with_any_scope('members.read')  -- organizations, any scope: for the staff directory
+app.orgs_with_access()                -- organizations where the person may do anything at all
 app.branches_with('appointments.read')-- branches; organization-wide grants expand to all of them
 
 create policy appointments_read on appointments for select to authenticated
@@ -62,14 +63,14 @@ Checked locally on Supabase's own images: custom login roles work through the tr
 | `branches` | `name`, `code`, `timezone`, `phone`, `address`, `archived_at` | `code` unique per organization; IANA zone validated |
 | `organization_members` | `user_id`, `status` active/suspended | Unique (organization, user) |
 | `permissions` | `key`, `description` | Global catalogue, changed by migration only |
-| `roles` | `template_key`, `name` | Each organization gets its own copy of seven templates, named in its language, and can add roles (`template_key` null). Owner cannot be changed |
+| `roles` | `template_key`, `name` | Each organization gets its own copy of seven templates, named in its language, and can add roles (`template_key` null). Owner cannot be changed, and the seven cannot be deleted. Deleting needs a role that nobody has and no open invitation uses |
 | `role_permissions` | `role_id`, `permission_key` | |
 | `member_role_assignments` | `member_id`, `role_id`, `branch_id` null = whole organization | Unique, nulls not distinct |
-| `invitations` | `email`, `token_hash`, `role_id`, `branch_id`, `expires_at`, `accepted_at`, `revoked_at` | One open invitation per email; only the hash is stored |
+| `invitations` | `email`, `token_hash`, `role_id`, `branch_id`, `expires_at`, `accepted_at`, `revoked_at` | One open invitation per email; only the hash is stored. `role_id` becomes null when the role of an ended invitation is deleted; a check keeps it for every invitation that can still be accepted |
 | `audit_logs` | `branch_id`, `actor_type` user/ai/system/platform, `actor_id`, `action`, `entity_type`, `entity_id`, `changes`, `request_id` | Written by triggers in the same transaction; updates and deletes are refused even for the database owner. Personal fields are logged by name only |
 | `platform.staff` | `user_id`, `status` | Who may enter platform mode |
 
-Rules enforced by the database, with error codes the domain layer translates: one active owner (`BC001`) and one active branch (`BC002`) always remain, even under simultaneous requests; time zones must exist (`BC003`); invitations fail with one indistinguishable error (`BC004`); nobody can be invited to an archived branch (`BC005`). Suspending a person revokes the open invitations they sent. Archiving a branch revokes the open invitations to it and rests the roles limited to it; restoring brings back the roles, not the invitations. A new invitation replaces an expired one to the same address. Rules that lock the organization use `for no key update`: rows that refer to it hold a key share, and a plain `for update` makes simultaneous changes deadlock. Update grants name columns, so `organization_id`, `status` and similar fields cannot be changed by an ordinary edit. `app.create_organization` creates organization, first branch, roles and owner in one transaction.
+Rules enforced by the database, with error codes the domain layer translates: one active owner (`BC001`) and one active branch (`BC002`) always remain, even under simultaneous requests; time zones must exist (`BC003`); invitations fail with one indistinguishable error (`BC004`); nobody can be invited to an archived branch (`BC005`); a role that a member has, suspended ones included, or that an open invitation uses cannot be deleted (`BC006`). Deleting a role ends its expired invitations, so they cannot be sent again; the activity log keeps which role they had. Suspending a person revokes the open invitations they sent. Archiving a branch revokes the open invitations to it and rests the roles limited to it; restoring brings back the roles, not the invitations. A new invitation replaces an expired one to the same address. Rules that lock the organization use `for no key update`: rows that refer to it hold a key share, and a plain `for update` makes simultaneous changes deadlock. Update grants name columns, so `organization_id`, `status` and similar fields cannot be changed by an ordinary edit. `app.create_organization` creates organization, first branch, roles and owner in one transaction.
 
 `users` in the brief is Supabase's `auth.users` plus `profiles`.
 

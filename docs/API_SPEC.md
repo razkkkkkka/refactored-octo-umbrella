@@ -31,7 +31,7 @@ type Result<T> =
 | `RATE_LIMITED` | Try later |
 | `INTERNAL` | Unexpected; carries a reference ID and no detail |
 
-Lists use cursor pagination, default 25, maximum 100. The list of branches is the exception: it is short and loaded whole. The cursor is the last row's identifier. Edits send the version they were based on (`updated_at`, or for a member's roles a hash of them) and get `CONFLICT` if someone else changed the record. Creating actions that could be double-submitted accept an idempotency key. Dates are ISO 8601 with offset; money is `{ amountMinor, currency }`.
+Lists use cursor pagination, default 25, maximum 100. The lists of branches and roles are the exception: they are short and loaded whole. The cursor is the last row's identifier. Edits send the version they were based on (`updated_at`, or for a role and for a member's roles a hash of them) and get `CONFLICT` if someone else changed the record. Creating actions that could be double-submitted accept an idempotency key. Dates are ISO 8601 with offset; money is `{ amountMinor, currency }`.
 
 ## Phase 1 actions
 
@@ -50,7 +50,7 @@ Lists use cursor pagination, default 25, maximum 100. The list of branches is th
 | `acceptInvitation` *Built* | signed in, matching email | token | `NOT_FOUND` for expired, used, revoked or someone else's |
 | `setMemberRoles` *Built* | `members.manage` | member, all assignments, version | `FORBIDDEN` own roles or more than own access; `CONFLICT` last owner, branch archived, or someone else changed them first; at least one role |
 | `suspendMember`, `reactivateMember` *Built* | `members.manage` for the whole clinic | member | `FORBIDDEN` oneself, or an owner unless the caller is one; `CONFLICT` last owner |
-| `createRole`, `updateRole`, `deleteRole` | `roles.manage` | name, permissions | `CONFLICT` role in use; Owner role cannot change |
+| `createRole`, `updateRole`, `deleteRole` *Built* | `roles.manage` for the whole clinic | name and permissions, at least one; version for all but `createRole` | `FORBIDDEN` giving or taking a permission the caller lacks (`beyond_own_access`), the Owner role (`owner_role`), a role the caller has (`own_role`), deleting a starting role (`starting_role`); `CONFLICT` name in use (`role_name_taken`), role in use (`role_in_use`), someone else changed it first; `VALIDATION` managing the team or roles without seeing the team (`needs_members_read`) |
 | `listAuditLog` | `audit.read` | filters, cursor | |
 
 Platform mode (increment 1.9): `listOrganizations` returns the totals view. It needs a staff record and a two-factor session.

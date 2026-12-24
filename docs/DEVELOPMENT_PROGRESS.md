@@ -1,7 +1,7 @@
 # Development progress
 
-**Current state:** Phase 1 in progress. Increments 1.0 to 1.6 are complete: people can create an account, secure it, create a clinic, manage its branches, and invite and manage its team.
-**Next task:** increment 1.7, roles and permission editor.
+**Current state:** Phase 1 in progress. Increments 1.0 to 1.7 are complete: people can create an account, secure it, create a clinic, manage its branches, invite and manage its team, and decide what each role allows.
+**Next task:** increment 1.8, audit log, security headers, rate limits, monitoring, review.
 
 ## Decisions by the owner, 24 Dec 2026
 
@@ -14,6 +14,9 @@
 7. The GitHub repository may be public.
 8. Archiving a branch cancels its open invitations. Roles limited to it are kept and work again when it is restored.
 9. The switch for sign-up by invitation only is built, and stays off for now.
+10. Nobody can edit a role they have themselves. An owner can edit every role except Owner.
+11. When a role changes, open invitations with it stay valid and give what the role allows when they are accepted.
+12. A role can be deleted only when no member has it and no open invitation uses it. Old invitations do not block deleting.
 
 ## Needed from the owner
 
@@ -51,7 +54,7 @@ Each is small enough to review alone and leaves the project working.
 | 1.4 done | Create organization, application shell, organization switching | Two organizations in two tabs stay separate |
 | 1.5 done | Branch management | All five view states tested |
 | 1.6 done | Members, invitations, suspension | Escalation attempts refused |
-| 1.7 | Roles and permission editor | Allowed and refused cases for every permission |
+| 1.7 done | Roles and permission editor | Allowed and refused cases for every permission |
 | 1.8 | Audit log, security headers, rate limits, monitoring, review | Phase 1 criteria below all pass |
 | 1.9 | Platform mode: switch for staff accounts, list of clinics with totals | Refused without a staff record or two-factor |
 
@@ -102,6 +105,29 @@ Each is small enough to review alone and leaves the project working.
 | Payment provider (Midtrans or Xendit) | 7, or 2 if deposits are needed | After Q6 | |
 
 ## Log
+
+### 24 Dec 2026: increment 1.7
+**Done**
+- Roles page, a tab of Team, for people with `roles.manage` for the whole clinic: what each role allows, how many members have it, how many invitations are open.
+- Creating roles, renaming them, choosing their permissions, and deleting roles the clinic added. A role in use says by how many, instead of offering a deletion that would be refused.
+- Nobody changes a role they have, or gives or takes a permission they lack. The database enforces both.
+- Old invitations no longer block deleting a role. They stay as history without it; expired ones end, so they cannot be sent again.
+
+**Decided on the way**
+- An owner who also has another role may still edit that role. Otherwise an only owner could end up with a role that nobody can edit.
+- Taking a permission out of a role also needs holding it, as with the roles of a member.
+- Managing the team or roles always includes seeing the team, because both work on that list. A role needs at least one permission.
+- The seven starting roles can still not be deleted, as before.
+
+**Tested:** 133 unit and database tests and 90 browser tests. For each of the six permissions, a role with only that permission opens its own part and nothing else, for the whole clinic and for one branch. The actions were called from the owner's page with an admin's, a manager's and a stranger's session, and refused. Of 23 protections removed once each, 21 made a test fail. The other two are the application's checks on the list of roles; the database function behind it applies the same ones.
+
+**Fixed on the way**
+- A role without `members.read` would have hidden the clinic's branches, which also broke `branches.manage` on its own.
+- After a refused save the checkboxes fell back to their first state, although the form still looked filled in.
+- Sending an expired invitation again while its role is being deleted could deadlock.
+
+**Known issues**
+- `audit.read` can be put into a role and the database applies it, but its screen arrives in 1.8.
 
 ### 24 Dec 2026: increment 1.6
 **Done**

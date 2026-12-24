@@ -5,7 +5,7 @@ import { z } from "zod";
 import { pageSize, toPage, type Page } from "../shared/page";
 import { fail, fromDatabaseError, ok, type Result } from "../shared/result";
 import { emailAddress, isId, parse } from "../shared/validate";
-import { canGrantRole, holdsSomewhere } from "./access";
+import { canGrantRole, holdsSomewhere, lockRole } from "./access";
 
 export interface Invitation {
   id: string;
@@ -69,6 +69,7 @@ export async function inviteMember(db: Database, identity: Identity, organizatio
   if (!parsed.ok) return parsed;
   const { email, roleId, branchId } = parsed.data;
   return managing(db, identity, organizationId, async (tx) => {
+    await lockRole(tx, roleId, "shared");
     const { allowed } = await tx.selectNoFrom(canGrantRole(organizationId, roleId, branchId).as("allowed")).executeTakeFirstOrThrow();
     if (!allowed) return fail("FORBIDDEN", "beyond_own_access");
     const { rows } = await sql`select from app.member_emails(${organizationId}) where email = ${email}`.execute(tx);
@@ -115,6 +116,9 @@ async function revoke(tx: Tx, organizationId: string, invitationId: string): Pro
     .executeTakeFirst();
   if (!invitation) return fail("NOT_FOUND", "not_found");
   const { email, role_id, branch_id } = invitation;
+  // Its role was deleted, which only happens to invitations that have ended.
+  if (role_id === null) return fail("CONFLICT", "changed_meanwhile");
+  await lockRole(tx, role_id, "shared");
   const { allowed } = await tx.selectNoFrom(canGrantRole(organizationId, role_id, branch_id).as("allowed")).executeTakeFirstOrThrow();
   if (!allowed) return fail("FORBIDDEN", "beyond_own_access");
   const changed = await tx

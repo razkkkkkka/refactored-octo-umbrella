@@ -39,7 +39,10 @@ Default roles (copied to each clinic, editable except Owner):
 Rules against privilege escalation:
 - Nobody can grant a permission they do not hold, or a scope wider than their own.
 - Only an owner can make or remove an owner. The last active owner cannot be removed or suspended.
-- People cannot change their own role assignments.
+- People cannot change their own role assignments, or a role they have themselves. Owners are the exception for the second: they can change every role except Owner, because no other role can change what an owner may do.
+- Changing a role works like handing one out: nobody gives or takes a permission they do not hold for the whole clinic. *Built in 1.7.*
+- A changed role counts from the next request of everyone who has it. Open invitations stay valid and give what the role allows when they are accepted.
+- Managing the team or roles includes seeing the team; a role cannot have one without the other. Everyone with any access sees the clinic's branches and the names of its roles.
 - Invitations are bound to an email address, single-use, expire after 7 days, and only a hash is stored. *Built in 1.6.* The clinic's name is shown only to the signed-in person the invitation was sent to; a link alone reveals nothing. While someone signs in or creates an account, the token waits in a cookie that scripts cannot read.
 - A role limited to an archived branch gives nothing until the branch is restored.
 - Members' email addresses are shown only to people who manage members.

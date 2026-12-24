@@ -11,15 +11,16 @@ test("when the database cannot be reached, a page says so, keeps the navigation,
   const road = databaseRoad();
   await road.open();
   try {
-    for (const [width, link, content] of [[360, "Cabang", "Menteng"], [1440, "Cabang", "Menteng"], [360, "Tim", "Ayu Lestari"], [1440, "Tim", "Ayu Lestari"]] as const) {
+    const visits = [["", "Cabang", "Menteng"], ["", "Tim", "Ayu Lestari"], ["/members", "Peran", "Resepsionis"]] as const;
+    for (const [width, [from, link, content]] of visits.flatMap((visit) => [[360, visit], [1440, visit]] as const)) {
       await page.setViewportSize({ width, height: 800 });
-      await page.goto(`${fragile.url}/${slug}`);
-      await expect(page.getByRole("cell", { name: "Menteng" })).toBeVisible();
+      await page.goto(`${fragile.url}/${slug}${from}`);
+      await expect(page.locator("main").getByText("Pemilik, semua cabang")).toBeVisible();
       await road.cut();
       await page.getByRole("navigation").getByRole("link", { name: link }).click();
       await expect(page.getByRole("heading", { name: "Halaman ini gagal dimuat" })).toBeVisible();
       await expect(page.getByText(/Kode referensi: \d+/)).toBeVisible();
-      await expect(page.getByRole("navigation").getByRole("link", { name: link })).toBeVisible();
+      await expect(page.getByRole("navigation").getByRole("link", { name: "Beranda" })).toBeVisible();
       await expectAccessible(page);
       expect(await fits(page)).toBe(true);
       await road.open();

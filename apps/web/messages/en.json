@@ -59,7 +59,14 @@
     "already_member": "This email belongs to a member of this clinic. Look among the active or suspended members.",
     "already_invited": "This email address already has an open invitation.",
     "invited_only": "Sign-up is by invitation only. Use the email address that received the invitation.",
-    "email_not_sent": "The invitation is saved, but its email could not be sent. Try resending it in a moment."
+    "email_not_sent": "The invitation is saved, but its email could not be sent. Try resending it in a moment.",
+    "role_name_taken": "Another role already has this name.",
+    "permission_required": "Choose at least one permission.",
+    "needs_members_read": "Managing the team or roles needs the permission to see the team.",
+    "owner_role": "The Owner role cannot be changed.",
+    "own_role": "You cannot change a role you have yourself. Ask an owner or another admin.",
+    "starting_role": "Starting roles cannot be deleted.",
+    "role_in_use": "This role is still used by a member or an open invitation. Reload the page to see how many."
   },
   "signIn": {
     "title": "Sign in",
@@ -271,7 +278,55 @@
     "revokeSubmit": "Cancel invitation",
     "revoked": "Invitation for {email} cancelled.",
     "nextPage": "Next page",
-    "firstPage": "Back to the first page"
+    "firstPage": "Back to the first page",
+    "showRoles": "Roles"
+  },
+  "roles": {
+    "title": "Roles",
+    "create": "Create role",
+    "created": "Role {name} created.",
+    "edit": "Edit",
+    "editTitle": "Edit role {name}",
+    "save": "Save role",
+    "saved": "Role {name} saved.",
+    "affects": "Changes count at once for everyone who has this role. Open invitations stay valid and give what the role allows when they are accepted.",
+    "name": "Role name",
+    "team": "Team",
+    "clinic": "Whole clinic",
+    "clinicHint": "These only work if the role is given for all branches.",
+    "locked": "Beyond your access",
+    "included": "Needed by another chosen permission",
+    "everything": "Every permission. This role cannot be changed.",
+    "nothing": "No permissions",
+    "yours": "Your role",
+    "yoursBody": "Only someone else can change a role you have.",
+    "members": "Members: {count}",
+    "invitations": "Open invitations: {count}",
+    "delete": "Delete",
+    "deleteTitle": "Delete role {name}?",
+    "deleteBody": "No member or open invitation uses this role. A deleted role cannot be brought back.",
+    "deleteSubmit": "Delete role",
+    "deleted": "Role {name} deleted.",
+    "inUseTitle": "Role {name} is still in use",
+    "inUseBody": "Members: {members}. Open invitations: {invitations}. Give these members another role, including suspended ones, and cancel the invitations. After that you can delete this role."
+  },
+  "permissions": {
+    "members": {
+      "read": "See the team",
+      "manage": "Invite and suspend members, and set their roles"
+    },
+    "organization": {
+      "manage": "Change clinic details"
+    },
+    "branches": {
+      "manage": "Add, edit and archive branches"
+    },
+    "roles": {
+      "manage": "Create roles and choose what they allow"
+    },
+    "audit": {
+      "read": "See the activity log"
+    }
   },
   "invitation": {
     "title": "Invitation",

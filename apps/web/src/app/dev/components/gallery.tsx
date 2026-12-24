@@ -52,6 +52,7 @@ export function Gallery() {
             <Field label="Select"><Select><option>Jakarta</option><option>Bandung</option></Select></Field>
             <Field label="Long text"><Textarea defaultValue={"First line\nSecond line"} /></Field>
             <Checkbox label="Checkbox" defaultChecked />
+            <Checkbox label="Fixed checkbox" hint="Says why it cannot be changed" defaultChecked disabled />
             <Switch label="Switch" defaultChecked />
           </Card>
         </div>

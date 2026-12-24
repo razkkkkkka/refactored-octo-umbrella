@@ -76,12 +76,13 @@ export function Select({ className, children, ...props }: ComponentProps<"select
   );
 }
 
-export function Checkbox({ label, className, ...props }: ComponentProps<typeof CheckboxPrimitive.Root> & { label: ReactNode }) {
+export function Checkbox({ label, hint, className, ...props }: ComponentProps<typeof CheckboxPrimitive.Root> & { label: ReactNode; hint?: ReactNode }) {
   const id = useId();
   return (
     <div className="flex min-h-11 items-center gap-3 md:min-h-8">
       <CheckboxPrimitive.Root
         id={id}
+        aria-describedby={hint ? `${id}-hint` : undefined}
         className={cn("grid size-5 shrink-0 place-items-center rounded-[4px] border border-control bg-surface data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-on-primary disabled:opacity-55", className)}
         {...props}
       >
@@ -89,7 +90,10 @@ export function Checkbox({ label, className, ...props }: ComponentProps<typeof C
           <Check aria-hidden className="size-4" strokeWidth={3} />
         </CheckboxPrimitive.Indicator>
       </CheckboxPrimitive.Root>
-      <label htmlFor={id}>{label}</label>
+      <div className="grid min-w-0">
+        <label htmlFor={id}>{label}</label>
+        {hint ? <p id={`${id}-hint`} className="text-caption text-ink-3">{hint}</p> : null}
+      </div>
     </div>
   );
 }

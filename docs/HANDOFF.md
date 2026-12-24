@@ -1,6 +1,6 @@
 # Handoff: start here in a new session
 
-Written 24 Dec 2026, after increment 1.6. `DEVELOPMENT_PROGRESS.md` is the lasting record; this page is the short version for picking the work up without the earlier conversation.
+Written 24 Dec 2026, after increment 1.7. `DEVELOPMENT_PROGRESS.md` is the lasting record; this page is the short version for picking the work up without the earlier conversation.
 
 ## The product in five lines
 
@@ -17,6 +17,9 @@ A premium, multi-tenant operating system for beauty and aesthetic clinics: booki
 7. This repository may be public. Never commit secrets, personal data or real customer data.
 8. Archiving a branch cancels its open invitations and keeps the roles limited to it, which work again when it is restored.
 9. Sign-up by invitation only is built (`SIGN_UP=invitation`) and stays off for now.
+10. Nobody can edit a role they have themselves; an owner can edit every role except Owner.
+11. Open invitations stay valid when their role changes and give what it allows when accepted.
+12. A role can be deleted only when no member has it and no open invitation uses it.
 
 The owner works in small, testable increments, reads replies on a phone, and wants plain, short messages. Trade-offs that change the architecture are explained before they are made.
 
@@ -30,22 +33,23 @@ The owner works in small, testable increments, reads replies on a phone, and wan
 | 1.4 | Clinic creation, clinic switcher, navigation, clinic home, clinic settings (name) |
 | 1.5 | Branches: list, search, add, edit, archive, restore |
 | 1.6 | Team: list, invite by email, accept, change roles, suspend, reactivate |
+| 1.7 | Roles: list with usage, create, rename, choose permissions, delete |
 
-106 unit and database tests and 80 browser tests passed locally on 24 Dec 2026.
+133 unit and database tests and 90 browser tests passed locally on 24 Dec 2026.
 
 **Not deployed anywhere.** The hosted Supabase project is empty; it was inspected and not changed.
 
-## Next: increment 1.7, roles and permission editor
+## Next: increment 1.8, audit log, security headers, rate limits, monitoring
 
-- Creating, renaming and deleting roles, and choosing what each allows. Permission `roles.manage`; the actions `createRole`, `updateRole` and `deleteRole` are listed in `API_SPEC.md`.
-- The database already has the tables, policies and rules: the Owner role cannot change, nobody can put a permission into a role that they do not hold for the whole clinic, a role in use cannot be deleted, and the seven starting roles cannot be deleted at all.
-- Two cases to think through: a role change affects everyone who has it, including the person editing; and an open invitation carries whatever its role allows when it is accepted.
-- Reuse the patterns of 1.6: `packages/domain/src/organization/members.ts` (permission check, explicit filter, version, `Refusal` for undoing), `apps/web/src/features/members`, and `useFormAction` and `useNotice` in `apps/web/src/features/form.tsx`.
-- Phones show four items in the bottom bar and it is full. Roles belong inside Team or Settings, or the bar needs its "More" item (DESIGN_SYSTEM, Layout).
+- The activity log is already written by database triggers; 1.8 adds its screen for `audit.read` (`listAuditLog` in `API_SPEC.md`). Entries name tables and identifiers, so the screen has to turn them into sentences. Roles and invitations may be gone by then; the entry of their creation or deletion holds the name.
+- Rate limits: clinics per account and invitation emails per clinic are the two known gaps.
+- Ends with a review against all Phase 1 criteria in `DEVELOPMENT_PROGRESS.md`.
+- Phones show four items in the bottom bar and it is full. The activity log belongs inside Settings, or the bar needs its "More" item (DESIGN_SYSTEM, Layout). Mind that `audit.read` can be held without `organization.manage`.
 - The branch switcher waits for Phase 2, when a screen first depends on a branch.
-- Done when allowed and refused cases are tested for every permission.
+- A new permission needs a migration, the list in `packages/domain/src/organization/access.ts` and a label in both message files; `pnpm check` fails if one is missing. Existing Owner roles need it added by that migration too.
+- Forms with checkboxes must stop React's form reset before it reaches them; see `keepChoices` in `apps/web/src/features/roles/roles.tsx`.
 
-Then 1.8 audit log, security headers, rate limits and monitoring, 1.9 platform mode. After that Phase 2, which starts the pilot.
+Then 1.9 platform mode. After that Phase 2, which starts the pilot.
 
 ## Setting up a session
 

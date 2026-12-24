@@ -51,6 +51,11 @@ create function app.orgs_with_any_scope(p text) returns setof uuid
 language sql stable security definer set search_path = '' as
 $$ select distinct g.organization_id from app.my_grants() g where g.permission_key = p $$;
 
+-- Clinics where the caller is allowed anything at all.
+create function app.orgs_with_access() returns setof uuid
+language sql stable security definer set search_path = '' as
+$$ select distinct g.organization_id from app.my_grants() g $$;
+
 create function app.branches_with(p text) returns setof uuid
 language sql stable security definer set search_path = '' as $$
   select distinct b.id from app.my_grants() g
@@ -84,9 +89,17 @@ create function app.is_self(p_member uuid) returns boolean
 language sql stable security definer set search_path = '' as
 $$ select exists (select from public.organization_members m where m.id = p_member and m.user_id = (select auth.uid())) $$;
 
-create function app.is_owner_role(p_role uuid) returns boolean
-language sql stable security definer set search_path = '' as
-$$ select exists (select from public.roles r where r.id = p_role and r.template_key = 'owner') $$;
+-- Nobody changes a role they have themselves, also while it rests. An owner may: owners hold every permission anyway.
+create function app.may_edit_role(p_role uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (
+    select from public.roles r
+    where r.id = p_role and r.template_key is distinct from 'owner'
+      and (app.is_owner(r.organization_id) or not exists (
+        select from public.member_role_assignments a
+        join public.organization_members m on m.id = a.member_id
+        where a.role_id = r.id and m.user_id = (select auth.uid()))))
+$$;
 
 create function app.member_is_owner(p_member uuid) returns boolean
 language sql stable security definer set search_path = '' as $$
@@ -101,8 +114,8 @@ language sql stable security definer set search_path = '' as $$
 $$;
 
 grant execute on function app.aal(), app.has_second_factor(), app.session_is_active(uuid), app.my_orgs(), app.my_grants(), app.orgs_with(text), app.orgs_with_any_scope(text),
-  app.branches_with(text), app.is_owner(uuid), app.can_grant_role(uuid, uuid, uuid), app.is_self(uuid),
-  app.is_owner_role(uuid), app.member_is_owner(uuid), app.colleague_ids() to authenticated;
+  app.orgs_with_access(), app.may_edit_role(uuid), app.branches_with(text), app.is_owner(uuid), app.can_grant_role(uuid, uuid, uuid), app.is_self(uuid),
+  app.member_is_owner(uuid), app.colleague_ids() to authenticated;
 
 alter table public.profiles enable row level security;
 alter table public.organizations enable row level security;
@@ -144,7 +157,7 @@ create policy edit on public.organizations for update to authenticated
 
 -- Everyone in a clinic can see that its branches exist; what happens inside a branch is protected on those tables.
 create policy read on public.branches for select to authenticated
-  using (organization_id in (select app.orgs_with_any_scope('members.read')) or id in (select app.branches_with('members.read')));
+  using (organization_id in (select app.orgs_with_access()));
 create policy add on public.branches for insert to authenticated
   with check (organization_id in (select app.orgs_with('branches.manage')));
 create policy edit on public.branches for update to authenticated
@@ -161,24 +174,26 @@ create policy set_status on public.organization_members for update to authentica
 
 create policy read on public.permissions for select to authenticated using (true);
 
+-- Names only. Everyone sees what their own role is called.
 create policy read on public.roles for select to authenticated
-  using (organization_id in (select app.orgs_with_any_scope('members.read')));
+  using (organization_id in (select app.orgs_with_access()));
 create policy add on public.roles for insert to authenticated
   with check (organization_id in (select app.orgs_with('roles.manage')));
 create policy edit on public.roles for update to authenticated
-  using (organization_id in (select app.orgs_with('roles.manage')) and template_key is distinct from 'owner')
+  using (organization_id in (select app.orgs_with('roles.manage')) and app.may_edit_role(id))
   with check (organization_id in (select app.orgs_with('roles.manage')));
 create policy remove on public.roles for delete to authenticated
   using (organization_id in (select app.orgs_with('roles.manage')) and template_key is null);
 
 create policy read on public.role_permissions for select to authenticated
   using (organization_id in (select app.orgs_with_any_scope('members.read')));
--- Nobody can put a permission into a role that they do not hold across the organization themselves.
+-- Nobody can put a permission into a role, or take one out, that they do not hold across the organization themselves.
 create policy add on public.role_permissions for insert to authenticated
   with check (organization_id in (select app.orgs_with('roles.manage'))
-              and organization_id in (select app.orgs_with(permission_key)) and not app.is_owner_role(role_id));
+              and organization_id in (select app.orgs_with(permission_key)) and app.may_edit_role(role_id));
 create policy remove on public.role_permissions for delete to authenticated
-  using (organization_id in (select app.orgs_with('roles.manage')) and not app.is_owner_role(role_id));
+  using (organization_id in (select app.orgs_with('roles.manage'))
+         and organization_id in (select app.orgs_with(permission_key)) and app.may_edit_role(role_id));
 
 create policy read on public.member_role_assignments for select to authenticated
   using (app.is_self(member_id) or organization_id in (select app.orgs_with_any_scope('members.read')));

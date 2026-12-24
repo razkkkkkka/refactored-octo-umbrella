@@ -62,7 +62,7 @@ export interface Invitations {
   invited_by: string;
   organization_id: string;
   revoked_at: Timestamp | null;
-  role_id: string;
+  role_id: string | null;
   token_hash: Buffer;
   updated_at: Generated<Timestamp>;
 }

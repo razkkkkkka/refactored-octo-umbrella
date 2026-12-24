@@ -24,6 +24,13 @@ export const fail = (code: ErrorCode, reason: string, fields?: Record<string, st
   error: fields ? { code, reason, fields } : { code, reason },
 });
 
+/** A refusal found after something was already written. Thrown inside a transaction, so that it is undone. */
+export class Refusal extends Error {
+  constructor(readonly error: AppError) {
+    super(error.reason);
+  }
+}
+
 const known: Record<string, AppError> = {
   "42501": { code: "FORBIDDEN", reason: "not_allowed" },
   "23503": { code: "NOT_FOUND", reason: "reference_missing" },
@@ -34,10 +41,12 @@ const known: Record<string, AppError> = {
   BC003: { code: "VALIDATION", reason: "unknown_timezone" },
   BC004: { code: "NOT_FOUND", reason: "invitation_not_valid" },
   BC005: { code: "CONFLICT", reason: "branch_archived" },
+  BC006: { code: "CONFLICT", reason: "role_in_use" },
 };
 
-/** Turns a refusal by the database into an expected failure. Anything unrecognized is a bug, so it is rethrown. */
+/** Turns a refusal, by the database or thrown on purpose, into an expected failure. Anything unrecognized is a bug, so it is rethrown. */
 export function fromDatabaseError(error: unknown): Result<never> {
+  if (error instanceof Refusal) return { ok: false, error: error.error };
   const match = known[sqlState(error) ?? ""];
   if (!match) throw error;
   return { ok: false, error: match };

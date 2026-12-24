@@ -93,6 +93,15 @@ describe("invitations", () => {
   });
 });
 
+test("an invitation that can still be accepted always has a role", async () => {
+  const c = await clinic();
+  await db.withUser(c.owner, (tx) => tx.insertInto("invitations").values({
+    organization_id: c.id, email: "someone@example.test", token_hash: invitationToken().hash, role_id: c.roles.receptionist, invited_by: c.owner.userId }).execute());
+  expect(await refusal(admin.query("update invitations set role_id = null where organization_id = $1", [c.id]))).toBe("23514");
+  await admin.query("update invitations set revoked_at = now() where organization_id = $1", [c.id]);
+  expect(await refusal(admin.query("update invitations set role_id = null where organization_id = $1", [c.id]))).toBe("allowed");
+});
+
 describe("the activity log", () => {
   test("records who changed what, and hides personal details", async () => {
     const c = await clinic();

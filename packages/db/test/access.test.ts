@@ -1,6 +1,7 @@
+import { sql } from "kysely";
 import { beforeAll, describe, expect, test } from "vitest";
 import type { Identity } from "../src/index";
-import { admin, clinic, db, invitationToken, member, memberIdOf, refusal, type Clinic } from "./fixtures";
+import { admin, clinic, customRole, db, invitationToken, member, memberIdOf, memberWith, refusal, type Clinic } from "./fixtures";
 
 let c: Clinic;
 let adminUser: Awaited<ReturnType<typeof member>>;
@@ -52,14 +53,35 @@ describe("nobody can give more access than they have", () => {
 });
 
 describe("roles", () => {
-  test("a role cannot be given a permission its editor lacks", async () => {
-    const { rows } = await admin.query("insert into roles (organization_id, name) values ($1, 'Role editor') returning id", [c.id]);
-    await admin.query("insert into role_permissions values ($1, $2, 'roles.manage'), ($1, $2, 'members.read')", [c.id, rows[0].id]);
-    const editor = await member({ ...c, roles: { ...c.roles, receptionist: rows[0].id } }, "receptionist");
-    const add = (permission_key: string) => refusal(db.withUser(editor, (tx) =>
-      tx.insertInto("role_permissions").values({ organization_id: c.id, role_id: c.roles.marketing, permission_key }).execute()));
-    expect(await add("audit.read")).toBe("42501");
-    expect(await add("roles.manage")).toBe("allowed");
+  const add = (who: Identity, role_id: string, permission_key: string) =>
+    refusal(db.withUser(who, (tx) => tx.insertInto("role_permissions").values({ organization_id: c.id, role_id, permission_key }).execute()));
+  const remove = async (who: Identity, role_id: string, permission_key: string) =>
+    Number((await db.withUser(who, (tx) => tx.deleteFrom("role_permissions").where("role_id", "=", role_id).where("permission_key", "=", permission_key).executeTakeFirst())).numDeletedRows);
+  const rename = async (who: Identity, id: string, name: string) =>
+    Number((await db.withUser(who, (tx) => tx.updateTable("roles").set({ name }).where("id", "=", id).executeTakeFirst())).numUpdatedRows);
+
+  test("a role cannot gain or lose a permission its editor lacks", async () => {
+    const editor = await memberWith(c, await customRole(c, "Role editor", ["roles.manage", "members.read"]));
+    expect(await add(editor, c.roles.marketing, "audit.read")).toBe("42501");
+    expect(await add(editor, c.roles.marketing, "roles.manage")).toBe("allowed");
+    expect(await remove(editor, c.roles.manager, "members.manage")).toBe(0);
+    expect(await remove(editor, c.roles.marketing, "roles.manage")).toBe(1);
+  });
+  test("nobody can change a role they have themselves, not even one that rests", async () => {
+    const id = await customRole(c, "Second role", ["members.read"]);
+    const both = await member(c, "admin");
+    expect(await add(both, id, "audit.read")).toBe("allowed");
+    const { rows } = await admin.query("insert into branches (organization_id, name, code, timezone, archived_at) values ($1, 'Old', 'OLD', 'Asia/Jakarta', now()) returning id", [c.id]);
+    await admin.query("insert into member_role_assignments (organization_id, member_id, role_id, branch_id) values ($1, $2, $3, $4)", [c.id, both.memberId, id, rows[0].id]);
+    for (const role of [id, c.roles.admin]) {
+      expect(await add(both, role, "branches.manage")).toMatch(/^(42501|23505)$/);
+      expect(await remove(both, role, "members.read")).toBe(0);
+      expect(await rename(both, role, "Mine")).toBe(0);
+    }
+    expect(await add(both, id, "branches.manage")).toBe("42501");
+    // An owner may, also when they have that role as well: it cannot change what an owner is allowed.
+    await admin.query("insert into member_role_assignments (organization_id, member_id, role_id) values ($1, $2, $3)", [c.id, await memberIdOf(c, c.owner), id]);
+    expect(await rename(c.owner, id, "Renamed")).toBe(1);
   });
   test("the Owner role cannot be changed, even by an owner", async () => {
     const done = await db.withUser(c.owner, async (tx) => [
@@ -69,10 +91,18 @@ describe("roles", () => {
     ]);
     expect(done).toEqual([0n, 0n, 0n]);
   });
+  test("how much a role is used is told only to those who manage roles, for their own clinic", async () => {
+    const other = await clinic();
+    const usage = async (who: Identity) => (await db.withUser(who, (tx) => sql`select * from app.role_usage(${c.id})`.execute(tx))).rows.length;
+    expect(await usage(adminUser)).toBeGreaterThanOrEqual(7);
+    for (const who of [manager, receptionist, other.owner]) expect(await usage(who)).toBe(0);
+  });
   test("a role in use cannot be deleted", async () => {
-    const { rows } = await admin.query("insert into roles (organization_id, name) values ($1, 'In use') returning id", [c.id]);
-    await member({ ...c, roles: { ...c.roles, receptionist: rows[0].id } }, "receptionist");
-    expect(await refusal(db.withUser(c.owner, (tx) => tx.deleteFrom("roles").where("id", "=", rows[0].id).execute()))).toBe("23503");
+    const id = await customRole(c, "In use", []);
+    await memberWith(c, id);
+    expect(await refusal(db.withUser(c.owner, (tx) => tx.deleteFrom("roles").where("id", "=", id).execute()))).toBe("BC006");
+    // Also by the database owner, whom row level security does not stop.
+    expect(await refusal(admin.query("delete from roles where id = $1", [id]))).toBe("BC006");
   });
 });
 

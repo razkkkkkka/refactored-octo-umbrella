@@ -4,11 +4,12 @@ export {
   createOrganization, createOrganizationInput, getWorkspace, listMyOrganizations, updateOrganization,
   type OrganizationSummary, type Workspace,
 } from "./organization";
-export { timezones, type PermissionKey, type Timezone } from "./organization/access";
+export { needsMembersRead, permissionKeys, timezones, type PermissionKey, type Timezone } from "./organization/access";
 export { archiveBranch, createBranch, listBranches, restoreBranch, updateBranch, type Branch } from "./organization/branches";
 export {
   listGrantableRoles, listMembers, reactivateMember, setMemberRoles, suspendMember, type GrantableRole, type Member, type MemberRole,
 } from "./organization/members";
+export { createRole, deleteRole, listRoles, updateRole, type Role } from "./organization/roles";
 export {
   acceptInvitation, inviteMember, isInvited, listInvitations, previewInvitation, resendInvitation, revokeInvitation,
   type Invitation, type InvitationPreview, type SentInvitation,

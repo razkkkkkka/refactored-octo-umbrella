@@ -64,19 +64,29 @@ export async function clinic(): Promise<Clinic> {
 }
 
 /** Adds someone directly, skipping the invitation. */
-export async function member(c: Clinic, role: keyof Clinic["roles"], branch: string | null = null) {
+export const member = (c: Clinic, role: keyof Clinic["roles"], branch: string | null = null) => memberWith(c, c.roles[role], branch);
+
+/** The same with any role, for roles that the clinic added. */
+export async function memberWith(c: Clinic, roleId: string, branch: string | null = null) {
   const who = await person();
   const { rows } = await admin.query(
     `with m as (insert into organization_members (organization_id, user_id) values ($1, $2) returning id)
      insert into member_role_assignments (organization_id, member_id, role_id, branch_id)
      select $1, m.id, $3, $4 from m returning member_id`,
-    [c.id, who.userId, c.roles[role], branch],
+    [c.id, who.userId, roleId, branch],
   );
   return { ...who, memberId: rows[0].member_id as string };
 }
 
 export async function memberIdOf(c: Clinic, who: Identity): Promise<string> {
   const { rows } = await admin.query("select id from organization_members where organization_id = $1 and user_id = $2", [c.id, who.userId]);
+  return rows[0].id;
+}
+
+/** Adds a role directly, with permissions its future editors may not have. */
+export async function customRole(c: Clinic, name: string, permissions: string[]): Promise<string> {
+  const { rows } = await admin.query("insert into roles (organization_id, name) values ($1, $2) returning id", [c.id, name]);
+  await admin.query("insert into role_permissions select $1, $2, unnest($3::text[])", [c.id, rows[0].id, permissions]);
   return rows[0].id;
 }
 

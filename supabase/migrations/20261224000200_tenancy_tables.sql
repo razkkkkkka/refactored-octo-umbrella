@@ -104,7 +104,7 @@ create table public.invitations (
   email text not null check (email = lower(btrim(email)) and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
   -- SHA-256 of the token in the emailed link. The token itself is never stored.
   token_hash bytea not null unique check (length(token_hash) = 32),
-  role_id uuid not null,
+  role_id uuid,  -- null: the role was deleted after this invitation had ended
   branch_id uuid,
   invited_by uuid not null references public.profiles (id),
   expires_at timestamptz not null default now() + interval '7 days'
@@ -113,7 +113,9 @@ create table public.invitations (
   revoked_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  foreign key (organization_id, role_id) references public.roles (organization_id, id),
+  -- An invitation that can still be accepted always has a role.
+  check (role_id is not null or accepted_at is not null or revoked_at is not null),
+  foreign key (organization_id, role_id) references public.roles (organization_id, id) on delete set null (role_id),
   foreign key (organization_id, branch_id) references public.branches (organization_id, id)
 );
 create unique index invitations_one_open_idx on public.invitations (organization_id, email)

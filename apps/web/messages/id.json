@@ -59,7 +59,14 @@
     "already_member": "Email ini milik anggota klinik ini. Cari di daftar anggota aktif atau yang ditangguhkan.",
     "already_invited": "Email ini sudah punya undangan yang masih terbuka.",
     "invited_only": "Pendaftaran hanya untuk yang diundang. Gunakan email yang menerima undangan.",
-    "email_not_sent": "Undangan tersimpan, tetapi emailnya gagal dikirim. Coba kirim ulang sebentar lagi."
+    "email_not_sent": "Undangan tersimpan, tetapi emailnya gagal dikirim. Coba kirim ulang sebentar lagi.",
+    "role_name_taken": "Peran lain sudah memakai nama ini.",
+    "permission_required": "Pilih minimal satu izin.",
+    "needs_members_read": "Mengelola tim atau peran membutuhkan izin untuk melihat tim.",
+    "owner_role": "Peran pemilik tidak bisa diubah.",
+    "own_role": "Anda tidak bisa mengubah peran yang Anda miliki sendiri. Minta pemilik atau admin lain.",
+    "starting_role": "Peran bawaan tidak bisa dihapus.",
+    "role_in_use": "Peran ini masih dipakai anggota atau undangan terbuka. Muat ulang halaman untuk melihat jumlahnya."
   },
   "signIn": {
     "title": "Masuk",
@@ -271,7 +278,55 @@
     "revokeSubmit": "Batalkan undangan",
     "revoked": "Undangan untuk {email} dibatalkan.",
     "nextPage": "Halaman berikutnya",
-    "firstPage": "Kembali ke halaman pertama"
+    "firstPage": "Kembali ke halaman pertama",
+    "showRoles": "Peran"
+  },
+  "roles": {
+    "title": "Peran",
+    "create": "Buat peran",
+    "created": "Peran {name} dibuat.",
+    "edit": "Ubah",
+    "editTitle": "Ubah peran {name}",
+    "save": "Simpan peran",
+    "saved": "Peran {name} disimpan.",
+    "affects": "Perubahan langsung berlaku untuk semua yang punya peran ini. Undangan yang masih terbuka tetap berlaku dan mengikuti isi peran saat diterima.",
+    "name": "Nama peran",
+    "team": "Tim",
+    "clinic": "Seluruh klinik",
+    "clinicHint": "Hanya berfungsi jika peran ini diberikan untuk semua cabang.",
+    "locked": "Di luar akses Anda",
+    "included": "Dibutuhkan oleh izin lain yang dipilih",
+    "everything": "Semua izin. Peran ini tidak bisa diubah.",
+    "nothing": "Tanpa izin",
+    "yours": "Peran Anda",
+    "yoursBody": "Hanya orang lain yang bisa mengubah peran Anda.",
+    "members": "Anggota: {count}",
+    "invitations": "Undangan terbuka: {count}",
+    "delete": "Hapus",
+    "deleteTitle": "Hapus peran {name}?",
+    "deleteBody": "Tidak ada anggota atau undangan terbuka yang memakai peran ini. Peran yang dihapus tidak bisa dikembalikan.",
+    "deleteSubmit": "Hapus peran",
+    "deleted": "Peran {name} dihapus.",
+    "inUseTitle": "Peran {name} masih dipakai",
+    "inUseBody": "Anggota: {members}. Undangan terbuka: {invitations}. Beri anggotanya peran lain, termasuk yang ditangguhkan, dan batalkan undangannya. Setelah itu peran ini bisa dihapus."
+  },
+  "permissions": {
+    "members": {
+      "read": "Melihat tim",
+      "manage": "Mengundang, menangguhkan, dan mengatur peran anggota"
+    },
+    "organization": {
+      "manage": "Mengubah data klinik"
+    },
+    "branches": {
+      "manage": "Menambah, mengubah, dan mengarsipkan cabang"
+    },
+    "roles": {
+      "manage": "Membuat peran dan mengatur izinnya"
+    },
+    "audit": {
+      "read": "Melihat catatan aktivitas"
+    }
   },
   "invitation": {
     "title": "Undangan",

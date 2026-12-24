@@ -1,7 +1,6 @@
-import { expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
-import { expectAccessible, fits, invitationLink, invite, join, newClinic, newEmail, newPerson, panel, readMail } from "./support";
+import { expect, test, type Page } from "@playwright/test";
+import { expectAccessible, fits, invitationLink, invite, join, newClinic, newColleague, newEmail, newPerson, panel, readMail, row, actAs, type Cookies } from "./support";
 
-const row = (page: Page, name: string) => page.getByRole("listitem").filter({ has: page.getByRole("heading", { name, exact: true }) });
 const roleGroup = (page: Page, number: number) => panel(page).getByRole("group", { name: `Peran ${number}` });
 const ready = async (page: Page) => {
   await expectAccessible(page);
@@ -11,11 +10,6 @@ const ready = async (page: Page) => {
 async function openTeam(page: Page, slug: string, status = "") {
   await page.goto(`/${slug}/members${status && `?status=${status}`}`);
   await expect(page.getByRole("heading", { name: "Tim", exact: true })).toBeVisible();
-}
-
-async function newColleague(browser: Browser, name: string) {
-  const page = await (await browser.newContext()).newPage();
-  return { page, context: page.context(), email: await newPerson(page, name) };
 }
 
 test("inviting someone, who joins with the link in the email", async ({ page, browser }) => {
@@ -269,10 +263,7 @@ test("the server refuses more access than the person has, whatever the page offe
 
   // The owner's page, but another person's session: calls the actions with this clinic's real identifiers.
   const owner = await page.context().cookies();
-  const as = async (cookies: Awaited<ReturnType<BrowserContext["cookies"]>>) => {
-    await page.context().clearCookies();
-    await page.context().addCookies(cookies);
-  };
+  const as = (cookies: Cookies) => actAs(page, cookies);
   const [weaker, outside] = [await manager.context.cookies(), await stranger.context.cookies()];
   const attempts: { status?: string; prepare: () => Promise<void>; submit: () => Promise<void>; refusal: string }[] = [
     {

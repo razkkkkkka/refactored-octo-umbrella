@@ -2,7 +2,7 @@ import type { Database, Identity, Tx } from "@clinic-os/db";
 import { sql } from "kysely";
 import { z } from "zod";
 import { pageSize, toPage, type Page } from "../shared/page";
-import { fail, fromDatabaseError, ok, type AppError, type Result } from "../shared/result";
+import { fail, fromDatabaseError, ok, Refusal, type Result } from "../shared/result";
 import { isId, parse } from "../shared/validate";
 import { canGrantRole, holdsForOrganization, holdsSomewhere } from "./access";
 
@@ -205,13 +205,6 @@ function setStatus(db: Database, identity: Identity, organizationId: string, mem
   });
 }
 
-/** A refusal found after something was already written. */
-class Refusal extends Error {
-  constructor(readonly error: AppError) {
-    super(error.reason);
-  }
-}
-
 /** For changes to one other member of this clinic. */
 async function managing(db: Database, identity: Identity, organizationId: string, memberId: string, work: (tx: Tx) => Promise<Result<null>>): Promise<Result<null>> {
   if (!isId(memberId)) return fail("NOT_FOUND", "not_found");
@@ -223,7 +216,6 @@ async function managing(db: Database, identity: Identity, organizationId: string
       return member.user_id === identity.userId ? fail("FORBIDDEN", "own_access") : work(tx);
     });
   } catch (error) {
-    if (error instanceof Refusal) return { ok: false, error: error.error };
     return fromDatabaseError(error);
   }
 }

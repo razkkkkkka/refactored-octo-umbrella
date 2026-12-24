@@ -1,6 +1,6 @@
 import { createHmac, randomUUID } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type BrowserContext, type Page } from "@playwright/test";
+import { expect, type Browser, type BrowserContext, type Page } from "@playwright/test";
 
 const mailbox = process.env.MAILBOX_URL ?? "http://127.0.0.1:54324";
 export const password = "kopi-susu-gula-aren";
@@ -95,6 +95,23 @@ export async function newClinic(page: Page, name = "Klinik Ayu") {
   await expect(page).toHaveURL(`/${address}`);
   return address;
 }
+
+/** Someone else, signed in, in a browser of their own. */
+export async function newColleague(browser: Browser, name: string) {
+  const page = await (await browser.newContext()).newPage();
+  return { page, context: page.context(), email: await newPerson(page, name) };
+}
+
+export type Cookies = Awaited<ReturnType<BrowserContext["cookies"]>>;
+
+/** Another person's session on a page that is already open, to call its actions as them. */
+export async function actAs(page: Page, cookies: Cookies) {
+  await page.context().clearCookies();
+  await page.context().addCookies(cookies);
+}
+
+/** The list item with this heading. */
+export const row = (page: Page, name: string) => page.getByRole("listitem").filter({ has: page.getByRole("heading", { name, exact: true }) });
 
 export const panel = (page: Page) => page.getByRole("dialog");
 
