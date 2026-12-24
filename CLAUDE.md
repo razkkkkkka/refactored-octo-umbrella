@@ -2,7 +2,7 @@
 
 Multi-tenant SaaS that beauty and aesthetic clinics use to run their whole business. Authenticated application only: no marketing site, no landing page, no generic chatbot or automation builder.
 
-**Status:** Phase 1 in progress. Pilot market is Indonesia. Check `docs/DEVELOPMENT_PROGRESS.md` before starting anything.
+**Status:** Phase 1 in progress. Pilot market is Indonesia. New session: read `docs/HANDOFF.md` first, then `docs/DEVELOPMENT_PROGRESS.md`.
 
 ## Where things are decided
 

@@ -11,12 +11,12 @@
 4. The visual direction is approved.
 5. The database stays in Tokyo.
 6. The product specification is complete as received.
+7. The GitHub repository may be public.
 
 ## Needed from the owner
 
 | | What | When |
 |---|---|---|
-| 1 | Decide whether the GitHub repository may be public. It is attached and empty; the project is committed locally and waits for this answer | Now |
 | 2 | Before the first deployment, in the Supabase dashboard: switch off the Data API, switch on visitor address forwarding for rate limits, set the email sender | Before the first deployment |
 | 3 | An Indonesian lawyer for the questions in SECURITY, Indonesia; PSE registration | Start during Phase 1 |
 | 4 | Meta business verification and app review | Start during Phase 1 |
