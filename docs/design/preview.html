@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinic OS design preview</title>
+<meta name="claude:search" content="Design system preview for a beauty clinic operating system. Shows a sample day view of the application, followed by its colours, typefaces, buttons, form fields, status pills, table, chart and empty state. Warm cream ground, espresso ink and small champagne accents. A style guide or UI kit with sample data.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:light dark;--canvas:light-dark(#FBF8F2,#171310);--surface:light-dark(#FFFFFF,#211C18);--sunken:light-dark(#F4EEE3,#120F0D);--ink:light-dark(#2B2420,#F4EDE3);--ink2:light-dark(#5F554C,#C5B9AB);--ink3:light-dark(#756A5F,#9C9083);--line:light-dark(#E8DFD0,#362E28);--control:light-dark(#94877A,#7D7166);--primary:light-dark(#2B2420,#DDBF7C);--onprimary:light-dark(#FFFFFF,#171310);--accent:light-dark(#C9A961,#DDBF7C);--soft:light-dark(#F3E9D2,#3A3020);--atext:light-dark(#7A5A1E,#DDBF7C);--good:light-dark(#2F6B45,#8CC9A0);--goodb:light-dark(#E8F1E9,#1E3326);--warn:light-dark(#8A5300,#E9B768);--warnb:light-dark(#FBEFD9,#3A2B12);--crit:light-dark(#A32F25,#F09A8D);--critb:light-dark(#FBE9E5,#43201B);--info:light-dark(#2B5C7E,#93C1E0);--infob:light-dark(#E6EFF5,#1B2F3D);--s1:light-dark(#B08A3E,#B8903F);--prev:light-dark(#D9CFC0,#4A4038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 15px/1.53 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0}h1{font-size:30px;line-height:1.2}h2{font-size:21px;line-height:1.33}h3{font-size:15px;font-weight:600;margin:0}p{margin:0}
+.cap{font-size:13px;color:var(--ink3)}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:640px;border-bottom:1px solid var(--line)}
+aside{background:var(--sunken);padding:24px 16px;display:flex;flex-direction:column;gap:4px}
+aside b{font:400 21px Marcellus,Georgia,serif;padding:0 12px 20px}
+aside span{padding:10px 12px;border-radius:6px;color:var(--ink2)}aside .on{background:var(--soft);color:var(--ink);font-weight:600}
+.main{padding:32px;display:grid;gap:24px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.sp{justify-content:space-between}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.kpis strong{display:block;font-size:30px;line-height:1.15;font-weight:600;margin:6px 0}
+button,.in,select{font:inherit;min-height:44px;border-radius:6px;padding:0 16px}
+button{border:1px solid transparent;font-weight:600;background:none;color:var(--ink);cursor:pointer}
+.p{background:var(--primary);color:var(--onprimary)}.s{border-color:var(--control);background:var(--surface)}.d{background:var(--critb);color:var(--crit)}
+:focus-visible{outline:2px solid var(--atext);outline-offset:2px}
+.in,select{width:100%;font-size:16px;border:1px solid var(--control);background:var(--surface);color:var(--ink);padding:0 12px}.in.bad{border-color:var(--crit)}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}label small{font-size:13px;font-weight:500;color:var(--crit)}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.good{color:var(--good);background:var(--goodb)}.warn{color:var(--warn);background:var(--warnb)}.crit{color:var(--crit);background:var(--critb)}.info{color:var(--info);background:var(--infob)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{font-weight:500;font-size:13px;color:var(--ink3);text-align:start;padding:10px 12px}td{padding:15px 12px;border-top:1px solid var(--line)}.n{text-align:end;font-variant-numeric:tabular-nums}
+.chart{display:flex;align-items:flex-end;gap:14px;height:170px;margin-top:20px;border-bottom:1px solid var(--line)}
+.chart div{flex:1;height:100%;display:flex;gap:2px;align-items:flex-end;justify-content:center;position:relative}
+.chart i{width:min(20px,45%);border-radius:4px 4px 0 0;background:var(--s1)}.chart i:first-of-type{background:var(--prev)}
+.chart em{position:absolute;bottom:100%;font-style:normal;font-size:13px;white-space:nowrap;background:var(--ink);color:var(--canvas);border-radius:6px;padding:4px 8px;opacity:0;pointer-events:none}.chart div:hover em,.chart div:focus em{opacity:1}
+.days{display:flex;gap:14px;font-size:13px;color:var(--ink3)}.days span{flex:1;text-align:center;padding-top:8px}
+.key{display:flex;gap:16px;font-size:13px;color:var(--ink2)}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+.guide{max-width:1240px;margin:auto;padding:48px 32px 64px;display:grid;gap:40px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.stackg{display:grid;gap:16px;align-content:start}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}.sw i{display:block;height:72px;border-radius:10px;border:1px solid var(--line);margin-bottom:8px}
+.empty{text-align:center;display:grid;gap:12px;justify-items:center;padding:40px 24px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}aside{flex-direction:row;overflow-x:auto;padding:12px 16px;align-items:center}aside b{flex:none;padding:0 12px 0 0}aside span{flex:none}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.main,.guide{padding:20px 16px 32px}.card{padding:18px 16px}.kpis{grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:10px}.kpis .card{border:0;border-radius:0}.kpis .card+.card{border-top:1px solid var(--line)}.opt{display:none}td,th{padding-inline:6px}}
+</style></head><body>
+<div class="app"><aside aria-label="Sample navigation"><b>Lumière</b><span class="on">Today</span><span>Calendar</span><span>Customers</span><span>Treatments</span><span>Team</span></aside>
+<div class="main">
+<div class="row sp"><div><h1>Thursday, 24 December</h1><p class="cap">Riverside branch. Sample data to show the visual style; this is not a working screen.</p></div><button class="p" type="button" id="b0">New appointment</button></div>
+<div class="kpis"><div class="card"><span>Appointments</span><strong>18</strong><span class="cap">3 still unconfirmed</span></div><div class="card"><span>Expected revenue</span><strong>$4,260</strong><span class="cap">Up 12% on last Thursday</span></div><div class="card"><span>New customers</span><strong>4</strong><span class="cap">2 from Instagram</span></div></div>
+<div class="card"><div class="row sp"><h2>Next arrivals</h2><button class="s" type="button">Open calendar</button></div>
+<table><thead><tr><th>Time</th><th>Customer</th><th class="opt">Treatment</th><th class="opt">With</th><th>Status</th><th class="n opt">Price</th></tr></thead><tbody id="rows"></tbody></table></div></div></div>
+<div class="guide">
+<div class="two"><section class="card"><h2>Appointments this week</h2><div class="key" style="margin-top:8px"><span><i style="background:var(--prev)"></i>Last week</span><span><i style="background:var(--s1)"></i>This week</span></div><div class="chart" id="chart"></div><div class="days" id="days"></div></section>
+<section class="card stackg"><h2>Controls</h2><div class="row"><button class="p" type="button">Invite member</button><button class="s" type="button">Cancel</button><button class="d" type="button">Suspend</button></div>
+<label for="f1">Branch name<input class="in" id="f1" value="Riverside"></label><label for="f2">Work email<input class="in bad" id="f2" value="maya@lumiere" aria-describedby="e2"><small id="e2">Add the rest of the address, such as .com</small></label>
+<div class="row"><span class="pill good">Confirmed</span><span class="pill warn">Unconfirmed</span><span class="pill crit">No-show</span><span class="pill info">Arrived</span></div></section></div>
+<section><h2>Colour</h2><div class="sw" id="sw"></div></section>
+<div class="two"><section class="card stackg"><h2>Type</h2><div><p style="font:400 30px/1.2 Marcellus,serif">Marcellus for titles</p><p class="cap">Page and section titles only</p></div><div><p>Hanken Grotesk carries everything people read, type and compare, from the calendar to the smallest caption.</p><p class="cap">Body 15, tables 14, captions 13</p></div></section>
+<section class="card empty"><h2>No customers yet</h2><p style="color:var(--ink2)">Customers appear here after their first booking, or you can add one now.</p><button class="s" type="button">Add customer</button></section></div>
+</div>
+<script>{
+const $=i=>document.getElementById(i);
+$('rows').innerHTML=[['10:00','Amara Lewis','Hydrating facial','Noor','good','Confirmed','$140'],['10:30','Jia Chen','Laser consultation','Dr. Haddad','info','Arrived','$60'],['11:15','Sofia Marin','Brow lamination','Elise','warn','Unconfirmed','$85'],['12:00','Priya Nair','Chemical peel','Noor','good','Confirmed','$190']].map(r=>`<tr><td class="num">${r[0]}</td><td><b style="font-weight:600">${r[1]}</b></td><td class="opt">${r[2]}</td><td class="opt">${r[3]}</td><td><span class="pill ${r[4]}">${r[5]}</span></td><td class="n opt">${r[6]}</td></tr>`).join('');
+const d=[['Mon',14,15],['Tue',12,16],['Wed',17,16],['Thu',16,18],['Fri',19,22],['Sat',21,23]];
+$('chart').innerHTML=d.map(([n,a,b])=>`<div tabindex="0" aria-label="${n}: ${b} this week, ${a} last week"><em>${b}, was ${a}</em><i style="height:${a/26*100}%"></i><i style="height:${b/26*100}%"></i></div>`).join('');
+$('days').innerHTML=d.map(x=>`<span>${x[0]}</span>`).join('');
+$('sw').innerHTML=[['canvas','Canvas'],['surface','Surface'],['sunken','Sunken'],['ink','Ink'],['ink2','Secondary ink'],['accent','Champagne'],['soft','Champagne soft'],['atext','Accent text']].map(([v,n])=>`<div><i style="background:var(--${v})"></i>${n}</div>`).join('');
+}</script></body></html>

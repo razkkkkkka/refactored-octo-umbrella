@@ -1,0 +1,21 @@
+{
+  "name": "@clinic-os/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "types": "kysely-codegen --dialect postgres --url \"${ADMIN_DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" --include-pattern '{public,platform}.*' --out-file src/schema.generated.ts"
+  },
+  "dependencies": {
+    "kysely": "0.29.10",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "kysely-codegen": "0.20.0"
+  }
+}

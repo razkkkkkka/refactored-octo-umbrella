@@ -1,0 +1,172 @@
+{
+  "common": {
+    "appName": "Beauty Clinic OS",
+    "language": "Bahasa",
+    "indonesian": "Indonesia",
+    "english": "English",
+    "email": "Email",
+    "password": "Kata sandi",
+    "showPassword": "Tampilkan kata sandi",
+    "hidePassword": "Sembunyikan kata sandi",
+    "signOut": "Keluar",
+    "backToSignIn": "Kembali ke halaman masuk",
+    "cancel": "Batal",
+    "close": "Tutup"
+  },
+  "errors": {
+    "check_fields": "Periksa kembali isian yang ditandai.",
+    "required": "Wajib diisi.",
+    "too_long": "Terlalu panjang.",
+    "invalid_value": "Isian tidak valid.",
+    "email_invalid": "Tulis alamat email lengkap, misalnya nama@klinik.com.",
+    "password_short": "Gunakan minimal 10 karakter.",
+    "password_weak": "Kata sandi ini mudah ditebak. Pilih yang lain.",
+    "password_same": "Pilih kata sandi yang berbeda dari sebelumnya.",
+    "code_invalid": "Kode terdiri dari 6 angka.",
+    "code_wrong": "Kode salah atau sudah kedaluwarsa. Coba kode terbaru dari aplikasi Anda.",
+    "wrong_credentials": "Email atau kata sandi salah.",
+    "email_not_confirmed": "Email Anda belum dikonfirmasi. Buka tautan di email dari kami, atau minta tautan baru.",
+    "rate_limited": "Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.",
+    "link_not_valid": "Tautan ini sudah dipakai atau kedaluwarsa. Minta tautan baru.",
+    "unexpected": "Terjadi kesalahan di sistem kami. Coba lagi sebentar lagi.",
+    "notFoundTitle": "Halaman tidak ditemukan",
+    "notFoundBody": "Alamatnya mungkin salah ketik atau halamannya sudah dipindahkan.",
+    "goHome": "Ke halaman utama",
+    "unexpectedTitle": "Halaman ini gagal dimuat",
+    "tryAgain": "Coba lagi",
+    "reference": "Kode referensi: {id}",
+    "too_short": "Terlalu pendek.",
+    "address_format": "Gunakan minimal 3 huruf kecil, angka atau tanda hubung, misalnya klinik-ayu.",
+    "address_taken": "Alamat ini sudah dipakai. Coba yang lain, misalnya tambahkan nama kota.",
+    "not_allowed": "Anda tidak punya izin untuk melakukan ini.",
+    "changed_meanwhile": "Orang lain baru saja mengubah data ini. Muat ulang halaman, lalu coba lagi."
+  },
+  "signIn": {
+    "title": "Masuk",
+    "submit": "Masuk",
+    "forgot": "Lupa kata sandi?",
+    "noAccount": "Belum punya akun?",
+    "signUp": "Daftar",
+    "resend": "Kirim tautan baru",
+    "passwordChanged": "Kata sandi sudah diganti. Masuk dengan kata sandi baru."
+  },
+  "signUp": {
+    "title": "Buat akun",
+    "fullName": "Nama lengkap",
+    "passwordHint": "Minimal 10 karakter.",
+    "submit": "Buat akun",
+    "haveAccount": "Sudah punya akun?",
+    "signIn": "Masuk",
+    "sentTitle": "Periksa email Anda",
+    "sentBody": "Kami mengirim tautan ke {email}. Buka tautan itu untuk mengaktifkan akun. Jika tidak ada, periksa folder spam. Jika email ini sudah pernah terdaftar, langsung masuk saja.",
+    "resend": "Kirim ulang",
+    "resent": "Jika akun ini belum aktif, tautannya ada di email Anda. Tautan baru bisa diminta lagi setelah satu menit."
+  },
+  "forgot": {
+    "title": "Lupa kata sandi",
+    "body": "Tulis email Anda. Kami akan mengirim tautan untuk membuat kata sandi baru.",
+    "submit": "Kirim tautan",
+    "sentTitle": "Periksa email Anda",
+    "sentBody": "Jika {email} terdaftar, tautan untuk membuat kata sandi baru sudah dikirim ke sana."
+  },
+  "reset": {
+    "title": "Buat kata sandi baru",
+    "newPassword": "Kata sandi baru",
+    "submit": "Simpan kata sandi",
+    "expired": "Untuk keamanan, kata sandi hanya bisa diganti lewat tautan email yang baru dibuka.",
+    "request": "Minta tautan"
+  },
+  "confirm": {
+    "signupTitle": "Aktifkan akun",
+    "signupBody": "Satu langkah lagi untuk mengonfirmasi email Anda.",
+    "signupSubmit": "Aktifkan akun",
+    "recoveryTitle": "Buat kata sandi baru",
+    "recoveryBody": "Lanjutkan untuk membuat kata sandi baru.",
+    "recoverySubmit": "Lanjutkan"
+  },
+  "twoFactor": {
+    "title": "Verifikasi dua langkah",
+    "body": "Tulis kode 6 angka dari aplikasi autentikator Anda.",
+    "code": "Kode",
+    "submit": "Verifikasi"
+  },
+  "account": {
+    "title": "Akun Anda",
+    "profile": "Profil",
+    "language": "Bahasa tampilan",
+    "save": "Simpan profil",
+    "saved": "Profil disimpan.",
+    "security": "Keamanan",
+    "password": "Kata sandi",
+    "passwordBody": "Kami mengirim tautan ke email Anda untuk membuat kata sandi baru.",
+    "passwordSend": "Kirim tautan",
+    "passwordSent": "Tautan sudah dikirim ke {email}.",
+    "mfa": "Verifikasi dua langkah",
+    "mfaOn": "Aktif",
+    "mfaOff": "Tidak aktif",
+    "mfaBody": "Selain kata sandi, Anda memasukkan kode dari aplikasi di ponsel. Orang yang mengetahui kata sandi Anda tetap tidak bisa masuk.",
+    "mfaStart": "Aktifkan",
+    "mfaScan": "Pindai kode QR ini dengan aplikasi autentikator, seperti Google Authenticator.",
+    "mfaQr": "Kode QR untuk aplikasi autentikator",
+    "mfaManual": "Tidak bisa memindai? Masukkan kunci ini:",
+    "mfaConfirm": "Konfirmasi",
+    "mfaEnabled": "Verifikasi dua langkah aktif.",
+    "mfaRemove": "Nonaktifkan",
+    "mfaRemoveTitle": "Nonaktifkan verifikasi dua langkah?",
+    "mfaRemoveBody": "Setelah ini, kata sandi saja sudah cukup untuk masuk ke akun Anda.",
+    "mfaRemoved": "Verifikasi dua langkah dinonaktifkan."
+  },
+  "onboarding": {
+    "title": "Buat klinik",
+    "body": "Anda menjadi pemilik klinik ini. Staf dan cabang lain bisa ditambahkan nanti.",
+    "name": "Nama klinik",
+    "address": "Alamat halaman",
+    "addressHint": "Bagian akhir alamat web klinik Anda di aplikasi ini. Tidak bisa diganti nanti.",
+    "branch": "Nama cabang pertama",
+    "branchHint": "Misalnya nama kota atau jalan.",
+    "timezone": "Zona waktu cabang",
+    "submit": "Buat klinik",
+    "invited": "Bergabung dengan klinik yang sudah ada? Minta pemiliknya mengundang email ini: {email}."
+  },
+  "timezones": {
+    "Asia/Jakarta": "WIB (Jakarta, Surabaya)",
+    "Asia/Makassar": "WITA (Bali, Makassar)",
+    "Asia/Jayapura": "WIT (Jayapura, Ambon)"
+  },
+  "clinics": {
+    "title": "Pilih klinik",
+    "switch": "Ganti klinik",
+    "create": "Buat klinik baru",
+    "go": "Ke klinik Anda"
+  },
+  "shell": {
+    "navigation": "Menu utama",
+    "overview": "Beranda",
+    "settings": "Pengaturan",
+    "account": "Akun Anda",
+    "accountMenu": "Menu akun"
+  },
+  "overview": {
+    "title": "Beranda",
+    "branches": "Cabang",
+    "branch": "Cabang",
+    "code": "Kode",
+    "timezone": "Zona waktu",
+    "access": "Akses Anda",
+    "allBranches": "semua cabang"
+  },
+  "settings": {
+    "title": "Pengaturan klinik",
+    "details": "Data klinik",
+    "save": "Simpan",
+    "saved": "Perubahan disimpan.",
+    "address": "Alamat halaman"
+  },
+  "blocked": {
+    "permissionTitle": "Anda tidak punya akses ke halaman ini",
+    "permissionBody": "Minta pemilik atau admin klinik jika Anda membutuhkannya.",
+    "mfaTitle": "Klinik ini mewajibkan verifikasi dua langkah",
+    "mfaBody": "Aktifkan di halaman akun Anda, lalu buka klinik ini lagi.",
+    "mfaAction": "Buka akun Anda"
+  }
+}

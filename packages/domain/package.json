@@ -1,0 +1,17 @@
+{
+  "name": "@clinic-os/domain",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@clinic-os/db": "workspace:*",
+    "kysely": "0.29.10",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,160 @@
+# Development progress
+
+**Current state:** Phase 1 in progress. Increments 1.0 to 1.4 are complete: people can create an account, secure it, create a clinic and move between clinics.
+**Next task:** increment 1.5, branch management.
+
+## Decisions by the owner, 24 Dec 2026
+
+1. Indonesia first as a pilot, global afterwards.
+2. All database access goes through our server (ADR-2).
+3. Super Admin is an account mode of the same application for the MVP (ADR-4, revised).
+4. The visual direction is approved.
+5. The database stays in Tokyo.
+6. The product specification is complete as received.
+
+## Needed from the owner
+
+| | What | When |
+|---|---|---|
+| 1 | Decide whether the GitHub repository may be public. It is attached and empty; the project is committed locally and waits for this answer | Now |
+| 2 | Before the first deployment, in the Supabase dashboard: switch off the Data API, switch on visitor address forwarding for rate limits, set the email sender | Before the first deployment |
+| 3 | An Indonesian lawyer for the questions in SECURITY, Indonesia; PSE registration | Start during Phase 1 |
+| 4 | Meta business verification and app review | Start during Phase 1 |
+
+## Roadmap
+
+| Phase | Outcome that ends it |
+|---|---|
+| 1 Foundation | A clinic can sign up, set up branches and staff, and nobody can see another clinic |
+| 2 Core operations | A clinic can run its daily calendar and customer records here. **Pilot starts** |
+| 3 AI communication | Real WhatsApp conversations end in real bookings, with safe handover |
+| 4 Growth | Leads are tracked to revenue; campaigns respect consent |
+| 5 Operations | Shifts, stock and daily administration are managed here |
+| 6 Automation | Owners build workflows and ask questions about their business |
+| 7 Platform | Plans, limits, billing and Super Admin |
+| 8 Readiness | External security test, load test, recovery rehearsal, launch |
+
+Security, tests, error monitoring and documentation belong to every phase. Phase 8 verifies them; it does not introduce them.
+
+## Phase 1 increments
+
+Each is small enough to review alone and leaves the project working.
+
+| | Increment | Proof |
+|---|---|---|
+| 1.0 done | Workspace, strict TypeScript, lint with module boundaries, CI, local Supabase | CI green; a deliberate boundary violation fails |
+| 1.1 done | Tenancy migrations, RLS, database roles, isolation and catalogue tests | Spike checks pass against real migrations and a Supabase connection pooler |
+| 1.2 done | Tokens, fonts, Phase 1 components, component gallery (development only) | Contrast and accessibility checks pass |
+| 1.3 done | Sign-up, sign-in, reset, two-factor | End-to-end tests with the local mail catcher |
+| 1.4 done | Create organization, application shell, organization switching | Two organizations in two tabs stay separate |
+| 1.5 | Branch management | All five view states tested |
+| 1.6 | Members, invitations, suspension | Escalation attempts refused |
+| 1.7 | Roles and permission editor | Allowed and refused cases for every permission |
+| 1.8 | Audit log, security headers, rate limits, monitoring, review | Phase 1 criteria below all pass |
+| 1.9 | Platform mode: switch for staff accounts, list of clinics with totals | Refused without a staff record or two-factor |
+
+## Phase 1 acceptance criteria
+
+**Isolation**
+1. For every tenant table, automated tests show that a member of clinic A cannot read, create, change or delete clinic B's rows, including by calling Server Actions directly with B's identifiers.
+2. A branch-scoped member cannot reach another branch's data where the table is branch-owned.
+3. Adding a table without RLS, policies or `organization_id` makes CI fail.
+4. Browsers cannot query tables with the publishable key. No secret appears in the client bundle.
+
+**Accounts and access**
+
+5. A person can sign up, verify email, sign in, reset a password and use two-factor authentication.
+6. A new user creates a clinic with a first branch and becomes its owner in one step; a failure leaves nothing half-created.
+7. An invitation works once, only for the invited email, and not after expiry or revocation.
+8. Suspending a member blocks their next request without waiting for their session to expire.
+9. Nobody can grant more access than they have, change their own roles, or remove the last owner. Tested through the server, not only the interface.
+10. A person in two clinics can switch between them, with different permissions in each.
+
+**Records**
+
+11. Every change to organizations, branches, members, roles and invitations appears in the audit log with actor, time and changed fields, and the application cannot edit or delete entries.
+
+**Platform mode**
+
+12. Only accounts with a staff record and a two-factor session can enter. It shows totals, and no clinic's people or customers.
+
+**Quality**
+
+13. Every screen has working loading, empty, error and no-permission states, at 360 px and 1440 px width.
+14. No serious automated accessibility findings; all Phase 1 journeys can be completed by keyboard.
+15. Every visible control works. Navigation shows no unbuilt module.
+16. Type check, lint, database, domain and end-to-end tests pass in CI from a clean checkout.
+17. Documentation matches what was built.
+
+## External dependencies
+
+| Dependency | Phase | Start | Notes |
+|---|---|---|---|
+| GitHub, Supabase, Vercel | 1 | Now | |
+| Transactional email with a verified domain | 1 | Now | Supabase's built-in sender is not meant for production |
+| **Meta business verification, app review, advanced access** | 3 | **During Phase 1** | WhatsApp and Instagram; needs a registered business, a website with a privacy policy and screen recordings |
+| Legal review of privacy, health data and WhatsApp use | 2 and 3 | Now | |
+| Error monitoring | 1 | Increment 1.8 | |
+| Trigger.dev | 2 | Phase 2 | |
+| OpenAI account; request zero data retention | 3 | Phase 2 | Approval is at OpenAI's discretion |
+| Payment provider (Midtrans or Xendit) | 7, or 2 if deposits are needed | After Q6 | |
+
+## Log
+
+### 24 Dec 2026: increment 1.4
+**Done**
+- Clinic creation: clinic, first branch, seven roles and ownership in one step or not at all.
+- Application shell: sidebar, icon bar and phone navigation; clinic switcher; account menu; clinic chooser for people with several clinics.
+- Home page showing the clinic's branches and the person's access. Clinic settings with the clinic's name, refusing edits based on an outdated page.
+- The database also refuses clinic creation and invitations to a session that still owes its second factor.
+- The hosted Supabase project was inspected, not changed: Tokyo, Postgres 17 as locally, empty, with the privileges our migrations need.
+
+**Tested:** 66 unit and database tests and 47 browser tests. Two clinics in two tabs stay separate. Someone else's clinic answers exactly like one that does not exist. Removing the outdated-page check or the address message made tests fail; removing the application's suspended-member filter did not, because row level security refuses independently.
+
+**Fixed on the way:** the sidebar covered the page above 1100 px. Found by looking at screenshots; a test now measures it.
+
+**Not done:** migrations are not applied to the hosted project; that belongs to the first deployment. CI has not run.
+
+**Known issues**
+- There is no limit yet on how many clinics one account can create (1.8).
+- A clinic's web address cannot be changed after creation.
+
+### 24 Dec 2026: increments 1.2 and 1.3, product specification
+**Done**
+- Specification v1.0 condensed into `docs/FEATURES.md` and mapped to phases. Default roles are now seven, named in the clinic's language.
+- 1.2: design tokens, self-hosted fonts, components, and a component gallery that exists only when switched on.
+- 1.3: sign-up with email confirmation, sign-in, password reset, two-factor, account page, Indonesian and English for screens and emails, error pages.
+- The database now refuses clinic access to a session that skipped two-factor, and recognizes signed-out sessions at once.
+
+**Tested:** 58 unit and database tests and 33 browser tests against a production build, with real emails from the local mailbox and real authenticator codes. Every screen passes automated accessibility checks and fits at 360 and 1440 px. Removing the session check, the two-factor redirect, the script-proof cookie or the account-discovery protection made tests fail. No secrets in the client bundle.
+
+**Fixed on the way:** Auth revealed registered addresses in two situations; a signed-out device would have kept access until its token expired.
+
+**Not done:** nothing has run on a hosted Supabase project or in CI. Per-visitor sign-in limits need checking on the hosted project. Production email needs a sender and a domain.
+
+**Known issues**
+- Someone who loses their authenticator cannot recover access alone.
+- Dark colours exist in the components, but there is no setting for them yet.
+
+### 24 Dec 2026: increments 1.0 and 1.1
+**Done**
+- 1.0: pnpm workspace, strict TypeScript, ESLint 10 with enforced layer boundaries, Next.js application shell with a health check, CI workflow, local Supabase.
+- 1.1: six migrations covering ten tenant and account tables, platform staff, row level security, database roles, clinic creation, invitations, owner and branch rules, activity log. Database client and typed error results.
+
+**Tested:** 54 automated tests: 45 against Supabase's own Postgres through the transaction pooler, 9 on layer boundaries and error handling. The database tests cover isolation for every tenant table found in the catalogue, privilege escalation, suspension, two-factor, invitations, platform mode, the activity log and pooled connections. Eleven protections were removed one at a time, and a test failed each time, including both race conditions. The health check was tried with the database up and down. No secrets in the client bundle.
+
+**Not done:** CI has not run on GitHub; nothing has run on a hosted Supabase project; `app_worker` waits for the first background job.
+
+**Known issues**
+- The home page is a placeholder saying the application is under development, until 1.3.
+- Server Actions do not exist yet, so criterion 1 is met only at the database level.
+- Supabase's default image host is blocked in the cloud build environment. `pnpm db:start` uses Docker Hub, Supabase's other official registry.
+
+### 24 Dec 2026: architecture and planning
+**Done:** eight documents plus `CLAUDE.md`; design preview; database spike for tenancy and booking.
+
+**Tested:** `docs/spikes/run.sh`, 27 checks on PostgreSQL 16, passing on repeated runs. Removing the exclusion constraint, the suspended-member check or a composite key made the matching check fail. RLS timing measured on 2.1M rows. Text contrast and both chart palettes computed.
+
+**Not done:** application code; anything on a real Supabase project (pooler, custom roles, function ownership).
+
+**Known issues:** the race test does not isolate the effect of ordered locking. WhatsApp pricing and policy statements rest on search summaries and need checking on Meta's own pages.

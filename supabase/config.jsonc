@@ -1,0 +1,56 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "beauty-clinic-os",
+
+  // The auto-generated Data API stays off, here and on every hosted project (ADR-2).
+  // Browsers reach data only through our server.
+  "api": { "enabled": false, "port": 54321, "auto_expose_new_tables": false },
+
+  "db": {
+    "port": 54322,
+    "shadow_port": 54320,
+    "major_version": 17,
+    // Transaction mode, as in production, so tests exercise the same connection behaviour.
+    "pooler": { "enabled": true, "port": 54329, "pool_mode": "transaction" },
+    "seed": { "enabled": true, "sql_paths": ["./seed.sql"] }
+  },
+
+  // Switched on by the increment that first needs them.
+  "realtime": { "enabled": false },
+  "storage": { "enabled": false },
+  "studio": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false },
+
+  "local_smtp": { "enabled": true, "port": 54324 },
+
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:3000",
+    "additional_redirect_urls": ["http://127.0.0.1:3000/**"],
+    "jwt_expiry": 3600,
+    "enable_refresh_token_rotation": true,
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 10,
+    // Every local test comes from one address. Hosted projects keep Supabase's defaults, applied per visitor.
+    "rate_limit": { "sign_in_sign_ups": 1000, "token_verifications": 1000 },
+    "email": {
+      "enabled": true,
+      "enable_confirmations": true,
+      "double_confirm_changes": true,
+      "secure_password_change": true,
+      "template": {
+        "confirmation": {
+          "subject": "{{ if eq .Data.locale \"en\" }}Confirm your email{{ else }}Konfirmasi email Anda{{ end }}",
+          "content_path": "./supabase/templates/confirmation.html"
+        },
+        "recovery": {
+          "subject": "{{ if eq .Data.locale \"en\" }}Create a new password{{ else }}Buat kata sandi baru{{ end }}",
+          "content_path": "./supabase/templates/recovery.html"
+        }
+      }
+    },
+    "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } }
+  }
+}

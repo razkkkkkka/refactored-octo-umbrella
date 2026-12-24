@@ -1,0 +1,7 @@
+{{ if eq .Data.locale "en" }}<h2>Confirm your email</h2>
+<p>Open this link to activate your Beauty Clinic OS account.</p>
+<p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup">Activate account</a></p>
+<p>If you did not ask for this, ignore this email.</p>{{ else }}<h2>Konfirmasi email Anda</h2>
+<p>Buka tautan ini untuk mengaktifkan akun Beauty Clinic OS Anda.</p>
+<p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup">Aktifkan akun</a></p>
+<p>Jika Anda tidak merasa memintanya, abaikan email ini.</p>{{ end }}

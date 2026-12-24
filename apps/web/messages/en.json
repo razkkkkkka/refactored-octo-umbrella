@@ -1,0 +1,172 @@
+{
+  "common": {
+    "appName": "Beauty Clinic OS",
+    "language": "Language",
+    "indonesian": "Indonesia",
+    "english": "English",
+    "email": "Email",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signOut": "Sign out",
+    "backToSignIn": "Back to sign in",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "errors": {
+    "check_fields": "Check the marked fields.",
+    "required": "Required.",
+    "too_long": "Too long.",
+    "invalid_value": "Not a valid value.",
+    "email_invalid": "Enter the full address, such as name@clinic.com.",
+    "password_short": "Use at least 10 characters.",
+    "password_weak": "This password is easy to guess. Choose another.",
+    "password_same": "Choose a password different from your previous one.",
+    "code_invalid": "The code has 6 digits.",
+    "code_wrong": "That code is wrong or has expired. Try the latest one from your app.",
+    "wrong_credentials": "Wrong email or password.",
+    "email_not_confirmed": "Your email is not confirmed yet. Open the link we emailed you, or ask for a new one.",
+    "rate_limited": "Too many attempts. Wait a few minutes, then try again.",
+    "link_not_valid": "This link has been used or has expired. Ask for a new one.",
+    "unexpected": "Something went wrong on our side. Try again in a moment.",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The address may be mistyped, or the page may have moved.",
+    "goHome": "Go to the home page",
+    "unexpectedTitle": "This page could not be loaded",
+    "tryAgain": "Try again",
+    "reference": "Reference: {id}",
+    "too_short": "Too short.",
+    "address_format": "Use at least 3 lowercase letters, digits or hyphens, such as clinic-ayu.",
+    "address_taken": "This address is already in use. Try another, for example by adding the city.",
+    "not_allowed": "You do not have permission to do this.",
+    "changed_meanwhile": "Someone else has just changed this. Reload the page and try again."
+  },
+  "signIn": {
+    "title": "Sign in",
+    "submit": "Sign in",
+    "forgot": "Forgot your password?",
+    "noAccount": "No account yet?",
+    "signUp": "Sign up",
+    "resend": "Send a new link",
+    "passwordChanged": "Your password has been changed. Sign in with the new one."
+  },
+  "signUp": {
+    "title": "Create an account",
+    "fullName": "Full name",
+    "passwordHint": "At least 10 characters.",
+    "submit": "Create account",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "sentTitle": "Check your email",
+    "sentBody": "We sent a link to {email}. Open it to activate your account. If you cannot find it, check your spam folder. If this address already has an account, just sign in.",
+    "resend": "Send again",
+    "resent": "If this account is not active yet, the link is in your inbox. You can ask for another after a minute."
+  },
+  "forgot": {
+    "title": "Forgot your password",
+    "body": "Enter your email. We will send a link to create a new password.",
+    "submit": "Send link",
+    "sentTitle": "Check your email",
+    "sentBody": "If {email} has an account, a link to create a new password is on its way."
+  },
+  "reset": {
+    "title": "Create a new password",
+    "newPassword": "New password",
+    "submit": "Save password",
+    "expired": "To protect your account, a password can only be changed from an email link you opened recently.",
+    "request": "Ask for a link"
+  },
+  "confirm": {
+    "signupTitle": "Activate your account",
+    "signupBody": "One more step to confirm your email.",
+    "signupSubmit": "Activate account",
+    "recoveryTitle": "Create a new password",
+    "recoveryBody": "Continue to create a new password.",
+    "recoverySubmit": "Continue"
+  },
+  "twoFactor": {
+    "title": "Two-factor authentication",
+    "body": "Enter the 6-digit code from your authenticator app.",
+    "code": "Code",
+    "submit": "Verify"
+  },
+  "account": {
+    "title": "Your account",
+    "profile": "Profile",
+    "language": "Display language",
+    "save": "Save profile",
+    "saved": "Profile saved.",
+    "security": "Security",
+    "password": "Password",
+    "passwordBody": "We will email you a link to create a new password.",
+    "passwordSend": "Send link",
+    "passwordSent": "A link is on its way to {email}.",
+    "mfa": "Two-factor authentication",
+    "mfaOn": "On",
+    "mfaOff": "Off",
+    "mfaBody": "Besides your password, you enter a code from an app on your phone. Someone who learns your password still cannot get in.",
+    "mfaStart": "Turn on",
+    "mfaScan": "Scan this QR code with an authenticator app, such as Google Authenticator.",
+    "mfaQr": "QR code for your authenticator app",
+    "mfaManual": "Cannot scan it? Enter this key:",
+    "mfaConfirm": "Confirm",
+    "mfaEnabled": "Two-factor authentication is on.",
+    "mfaRemove": "Turn off",
+    "mfaRemoveTitle": "Turn off two-factor authentication?",
+    "mfaRemoveBody": "After this, your password alone is enough to sign in to your account.",
+    "mfaRemoved": "Two-factor authentication is off."
+  },
+  "onboarding": {
+    "title": "Create a clinic",
+    "body": "You become the owner of this clinic. You can add staff and more branches later.",
+    "name": "Clinic name",
+    "address": "Page address",
+    "addressHint": "The last part of your clinic's web address in this app. It cannot be changed later.",
+    "branch": "Name of the first branch",
+    "branchHint": "For example the city or street.",
+    "timezone": "Time zone of the branch",
+    "submit": "Create clinic",
+    "invited": "Joining an existing clinic? Ask its owner to invite this email: {email}."
+  },
+  "timezones": {
+    "Asia/Jakarta": "WIB (Jakarta, Surabaya)",
+    "Asia/Makassar": "WITA (Bali, Makassar)",
+    "Asia/Jayapura": "WIT (Jayapura, Ambon)"
+  },
+  "clinics": {
+    "title": "Choose a clinic",
+    "switch": "Switch clinic",
+    "create": "Create a new clinic",
+    "go": "Go to your clinic"
+  },
+  "shell": {
+    "navigation": "Main menu",
+    "overview": "Home",
+    "settings": "Settings",
+    "account": "Your account",
+    "accountMenu": "Account menu"
+  },
+  "overview": {
+    "title": "Home",
+    "branches": "Branches",
+    "branch": "Branch",
+    "code": "Code",
+    "timezone": "Time zone",
+    "access": "Your access",
+    "allBranches": "all branches"
+  },
+  "settings": {
+    "title": "Clinic settings",
+    "details": "Clinic details",
+    "save": "Save",
+    "saved": "Changes saved.",
+    "address": "Page address"
+  },
+  "blocked": {
+    "permissionTitle": "You do not have access to this page",
+    "permissionBody": "Ask the clinic's owner or an admin if you need it.",
+    "mfaTitle": "This clinic requires two-factor authentication",
+    "mfaBody": "Turn it on in your account, then open this clinic again.",
+    "mfaAction": "Open your account"
+  }
+}

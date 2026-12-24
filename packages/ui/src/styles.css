@@ -1,0 +1,136 @@
+@import "@fontsource/marcellus/latin-400.css";
+@import "@fontsource/marcellus/latin-ext-400.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "tailwindcss";
+@source ".";
+
+/* Values and their contrast ratios are documented in docs/DESIGN_SYSTEM.md. Components use the names only. */
+:root {
+  color-scheme: light;
+  --canvas: #fbf8f2;
+  --surface: #ffffff;
+  --sunken: #f4eee3;
+  --ink: #2b2420;
+  --ink-2: #5f554c;
+  --ink-3: #756a5f;
+  --line: #e8dfd0;
+  --control: #94877a;
+  --primary: #2b2420;
+  --on-primary: #ffffff;
+  --accent: #c9a961;
+  --accent-soft: #f3e9d2;
+  --accent-text: #7a5a1e;
+  --good: #2f6b45;
+  --good-soft: #e8f1e9;
+  --warning: #8a5300;
+  --warning-soft: #fbefd9;
+  --critical: #a32f25;
+  --critical-soft: #fbe9e5;
+  --info: #2b5c7e;
+  --info-soft: #e6eff5;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #171310;
+  --surface: #211c18;
+  --sunken: #120f0d;
+  --ink: #f4ede3;
+  --ink-2: #c5b9ab;
+  --ink-3: #9c9083;
+  --line: #362e28;
+  --control: #7d7166;
+  --primary: #ddbf7c;
+  --on-primary: #171310;
+  --accent: #ddbf7c;
+  --accent-soft: #3a3020;
+  --accent-text: #ddbf7c;
+  --good: #8cc9a0;
+  --good-soft: #1e3326;
+  --warning: #e9b768;
+  --warning-soft: #3a2b12;
+  --critical: #f09a8d;
+  --critical-soft: #43201b;
+  --info: #93c1e0;
+  --info-soft: #1b2f3d;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  /* Where the sidebar has room for words. In rem like the built-in breakpoints: mixed units sort in the wrong order. */
+  --breakpoint-wide: 68.75rem;
+
+  --font-display: "Marcellus", Georgia, serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-caption: 13px;
+  --text-caption--line-height: 18px;
+  --text-table: 14px;
+  --text-table--line-height: 20px;
+  --text-body: 15px;
+  --text-body--line-height: 23px;
+  --text-input: 16px;
+  --text-input--line-height: 24px;
+  --text-section: 21px;
+  --text-section--line-height: 28px;
+  --text-figure: 30px;
+  --text-figure--line-height: 34px;
+  --text-title: 30px;
+  --text-title--line-height: 36px;
+
+  --radius-*: initial;
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-dialog: 14px;
+  --radius-full: 999px;
+
+  --shadow-*: initial;
+  --shadow-float: 0 12px 32px -12px rgb(43 36 32 / 0.22);
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans text-body antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"],
+  [role="menuitem"] {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
