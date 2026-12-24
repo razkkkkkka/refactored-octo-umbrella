@@ -37,7 +37,7 @@ The owner works in small, testable increments, reads replies on a phone, and wan
 
 142 unit and database tests and 90 browser tests passed locally on 24 Dec 2026.
 
-**Not deployed yet, but prepared:** `DEPLOYMENT.md` has the steps and who does each. The owner wants to open the application on an Android tablet. The hosted Supabase project is still empty.
+**Not deployed yet, but prepared:** `DEPLOYMENT.md` has the steps and who does each. The owner wants to open the application on an Android tablet. The hosted Supabase project has all eight migrations and no data.
 
 ## Next: increment 1.8, audit log, security headers, rate limits, monitoring
 
@@ -63,7 +63,7 @@ CHROMIUM_PATH=/opt/pw-browsers/chromium pnpm e2e --trace off
 
 - `apps/web/.env.local` from before 1.6 lacks `SMTP_URL` and `EMAIL_FROM`. Delete it and run `pnpm env:local` again.
 - If sign-up fails with "unexpected" right after starting, the local mail templates are not reachable yet. Wait a few seconds. If it persists, or the folder was moved, run `pnpm db:stop` and `pnpm db:start`.
-- Migrations have not reached a shared environment yet, so they may still be edited in place. This ends with the first deployment.
+- The eight migrations up to `20261224000800` are on the hosted project and must not be edited. Changes need a new migration.
 - Look at screenshots as well as tests: the sidebar defect in 1.4 passed every test at first.
 - When a protection is added, remove it once and check that a test fails.
 

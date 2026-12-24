@@ -113,7 +113,9 @@ Each is small enough to review alone and leaves the project working.
 
 **Tested:** 142 unit and database tests and 90 browser tests. The preview setup was rehearsed locally at tablet size: sign-up closed, no mail server, an account made the dashboard's way, then sign-in, clinic, team and branches. The password script was run and the old password stopped working.
 
-**Not done:** nothing is deployed; the hosted project is unchanged. The certificate check against Supabase's real server can only be confirmed there (`/api/health`).
+**Database:** with the owner's approval all eight migrations were applied to the hosted project. Its columns, constraints, indexes, functions, policies, triggers and grants are identical to the tested local database, and Supabase's security check reports nothing. **These migrations are now final.**
+
+**Not done:** the application itself is not deployed. The certificate check against Supabase's real server can only be confirmed there (`/api/health`).
 
 ### 24 Dec 2026: increment 1.7
 **Done**

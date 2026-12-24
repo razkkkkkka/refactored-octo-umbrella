@@ -1,6 +1,6 @@
 # Deployment
 
-Vercel runs the application, Supabase holds the database and accounts, both in Tokyo. **Status: prepared and rehearsed locally, not deployed yet.** The repository is public: project references, passwords and keys belong in the two dashboards, never here.
+Vercel runs the application, Supabase holds the database and accounts, both in Tokyo. **Status, 24 Dec 2026: steps 1 and 2 are done; the owner does steps 3 to 7.** The repository is public: project references, passwords and keys belong in the two dashboards, never here.
 
 ## First deployment: a preview for the owner
 
