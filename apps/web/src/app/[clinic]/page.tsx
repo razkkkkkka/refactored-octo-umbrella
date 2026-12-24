@@ -1,16 +1,12 @@
-import { timezones } from "@clinic-os/domain";
 import { Card, CardTitle, PageHeader, Table, Td, Th } from "@clinic-os/ui";
 import { getTranslations } from "next-intl/server";
+import { zoneName } from "@/features/branches/zone-name";
 import { requireWorkspace } from "@/server/session";
 
 /** What is true about the clinic today. Grows into the dashboard as modules start to produce figures (Phase 2). */
 export default async function Page({ params }: PageProps<"/[clinic]">) {
   const { workspace } = await requireWorkspace((await params).clinic);
   const [t, zone] = await Promise.all([getTranslations("overview"), getTranslations("timezones")]);
-  const zoneName = (id: string) => {
-    const known = timezones.find((z) => z === id);
-    return known ? zone(known) : id;
-  };
   return (
     <>
       <PageHeader title={t("title")} />
@@ -22,7 +18,7 @@ export default async function Page({ params }: PageProps<"/[clinic]">) {
           </thead>
           <tbody>
             {workspace.branches.map((b) => (
-              <tr key={b.id}><Td className="font-semibold">{b.name}</Td><Td>{b.code}</Td><Td>{zoneName(b.timezone)}</Td></tr>
+              <tr key={b.id}><Td className="font-semibold">{b.name}</Td><Td>{b.code}</Td><Td>{zoneName(zone, b.timezone)}</Td></tr>
             ))}
           </tbody>
         </Table>

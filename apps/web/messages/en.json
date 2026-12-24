@@ -39,7 +39,12 @@
     "address_format": "Use at least 3 lowercase letters, digits or hyphens, such as clinic-ayu.",
     "address_taken": "This address is already in use. Try another, for example by adding the city.",
     "not_allowed": "You do not have permission to do this.",
-    "changed_meanwhile": "Someone else has just changed this. Reload the page and try again."
+    "changed_meanwhile": "Someone else has just changed this. Reload the page and try again.",
+    "not_found": "This could not be found. Reload the page and try again.",
+    "last_branch": "A clinic needs at least one active branch. Add another branch first.",
+    "code_format": "Use 2 to 8 letters or digits, without spaces.",
+    "code_taken": "Another branch already uses this code, possibly an archived one.",
+    "phone_invalid": "Enter the full number, such as 0812 3456 7890."
   },
   "signIn": {
     "title": "Sign in",
@@ -142,6 +147,7 @@
   "shell": {
     "navigation": "Main menu",
     "overview": "Home",
+    "branches": "Branches",
     "settings": "Settings",
     "account": "Your account",
     "accountMenu": "Account menu"
@@ -154,6 +160,41 @@
     "timezone": "Time zone",
     "access": "Your access",
     "allBranches": "all branches"
+  },
+  "branches": {
+    "title": "Branches",
+    "add": "Add branch",
+    "added": "{name} branch added.",
+    "edit": "Edit",
+    "editTitle": "Edit branch",
+    "save": "Save",
+    "saved": "{name} branch saved.",
+    "name": "Branch name",
+    "code": "Branch code",
+    "codeHint": "2 to 8 letters or digits, such as KMG.",
+    "timezone": "Time zone",
+    "phone": "Phone (optional)",
+    "phoneHint": "For example 0812 3456 7890.",
+    "address": "Address (optional)",
+    "archive": "Archive",
+    "archiveTitle": "Archive the {name} branch?",
+    "archiveBody": "This branch no longer appears among the active branches. Its records stay, and you can restore it at any time.",
+    "archiveSubmit": "Archive branch",
+    "archived": "{name} branch archived.",
+    "restore": "Restore",
+    "restored": "{name} branch is active again.",
+    "show": "Show branches",
+    "showActive": "Active",
+    "showArchived": "Archived",
+    "search": "Search by name or code",
+    "searchSubmit": "Search",
+    "emptyTitle": "No archived branches",
+    "emptyBody": "You can archive a branch that no longer operates. It then appears here.",
+    "emptyAction": "See active branches",
+    "noneTitle": "No matching branches",
+    "noneActive": "No active branch has “{search}” in its name or code.",
+    "noneArchived": "No archived branch has “{search}” in its name or code.",
+    "noneAction": "Clear search"
   },
   "settings": {
     "title": "Clinic settings",

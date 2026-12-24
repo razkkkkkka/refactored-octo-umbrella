@@ -1,6 +1,8 @@
-import { createHmac, randomUUID } from "node:crypto";
+import { createHash, createHmac, randomBytes, randomUUID } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
+import { createDatabase, type Identity } from "@clinic-os/db";
 import { expect, type BrowserContext, type Page } from "@playwright/test";
+import { clinicDatabaseUrl } from "./fragile";
 
 const mailbox = process.env.MAILBOX_URL ?? "http://127.0.0.1:54324";
 export const password = "kopi-susu-gula-aren";
@@ -82,6 +84,8 @@ export async function expectAccessible(page: Page, within?: string) {
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 }
 
+export const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+
 /** Creates a clinic through the interface and returns its address. */
 export async function newClinic(page: Page, name = "Klinik Ayu") {
   const address = `t-${randomUUID().slice(0, 18)}`;
@@ -92,4 +96,29 @@ export async function newClinic(page: Page, name = "Klinik Ayu") {
   await page.getByRole("button", { name: "Buat klinik" }).click();
   await expect(page).toHaveURL(`/${address}`);
   return address;
+}
+
+/** The signed-in person, as the database knows them. */
+async function identityOf(context: BrowserContext): Promise<Identity> {
+  const { session } = await readSession(context);
+  const claims = JSON.parse(Buffer.from(session.access_token.split(".")[1]!, "base64url").toString()) as { sub: string };
+  return { userId: claims.sub, aal: "aal1" };
+}
+
+/** Brings a signed-in person into a clinic by invitation, for the whole clinic. Through the database, as there is no page for it until 1.6. */
+export async function join(owner: BrowserContext, slug: string, guest: BrowserContext, guestEmail: string, role: string) {
+  const db = createDatabase({ clinicUrl: clinicDatabaseUrl, platformUrl: clinicDatabaseUrl, maxConnections: 1 });
+  try {
+    const token = randomBytes(32);
+    const hash = createHash("sha256").update(token).digest();
+    const inviter = await identityOf(owner);
+    await db.withUser(inviter, async (tx) => {
+      const { id } = await tx.selectFrom("organizations").select("id").where("slug", "=", slug).executeTakeFirstOrThrow();
+      const { id: roleId } = await tx.selectFrom("roles").select("id").where("organization_id", "=", id).where("template_key", "=", role).executeTakeFirstOrThrow();
+      await tx.insertInto("invitations").values({ organization_id: id, email: guestEmail, token_hash: hash, role_id: roleId, invited_by: inviter.userId }).execute();
+    });
+    await db.withUser(await identityOf(guest), (tx) => tx.selectNoFrom((eb) => eb.fn("app.accept_invitation", [eb.val(hash)]).as("id")).execute());
+  } finally {
+    await db.close();
+  }
 }

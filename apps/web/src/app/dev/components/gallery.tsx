@@ -2,7 +2,7 @@
 
 import {
   Alert, Avatar, Button, Card, CardTitle, Checkbox, Dialog, EmptyState, Field, Input, Menu, MenuItem, PageHeader, PasswordInput, Select, Sheet,
-  Skeleton, StatusPill, Switch, Table, Tabs, TabsContent, TabsList, TabsTrigger, Td, Th,
+  Skeleton, StatusPill, Switch, Table, Tabs, TabsContent, TabsList, TabsTrigger, Td, Textarea, Th,
 } from "@clinic-os/ui";
 import { useState } from "react";
 
@@ -50,6 +50,7 @@ export function Gallery() {
             <Field label="With error" error="Explain how to fix it"><Input defaultValue="Wrong" /></Field>
             <Field label="Password"><PasswordInput showLabel="Show" hideLabel="Hide" autoComplete="off" /></Field>
             <Field label="Select"><Select><option>Jakarta</option><option>Bandung</option></Select></Field>
+            <Field label="Long text"><Textarea defaultValue={"First line\nSecond line"} /></Field>
             <Checkbox label="Checkbox" defaultChecked />
             <Switch label="Switch" defaultChecked />
           </Card>

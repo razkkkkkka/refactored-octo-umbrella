@@ -73,7 +73,7 @@ Spacing steps: 4, 8, 12, 16, 24, 32, 48, 64. Page padding 32 on desktop, 16 on p
 ## Layout
 
 - Sidebar 248 px on `sunken`, collapsing to icons below 1100 px and to a bottom bar of four items plus "More" on phones.
-- Top bar: branch switcher, search, notifications, account. The branch switcher is always visible, because acting on the wrong branch is the costliest mistake staff can make.
+- Top bar: branch switcher, search, notifications, account. The branch switcher is always visible, because acting on the wrong branch is the costliest mistake staff can make. It arrives in Phase 2 with the first screen that depends on a branch; until then it would change nothing.
 - Lists open details in a side panel, so the list keeps its place. Full pages are for records with several tabs.
 - The calendar and inbox use the full width; forms and settings are at most 720 px wide.
 

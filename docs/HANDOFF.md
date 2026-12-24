@@ -1,6 +1,6 @@
 # Handoff: start here in a new session
 
-Written 24 Dec 2026, after increment 1.4. `DEVELOPMENT_PROGRESS.md` is the lasting record; this page is the short version for picking the work up without the earlier conversation.
+Written 24 Dec 2026, after increment 1.5. `DEVELOPMENT_PROGRESS.md` is the lasting record; this page is the short version for picking the work up without the earlier conversation.
 
 ## The product in five lines
 
@@ -26,20 +26,23 @@ The owner works in small, testable increments, reads replies on a phone, and wan
 | 1.2 | Design tokens and components in `packages/ui`; gallery at `/dev/components` when `ENABLE_COMPONENT_GALLERY=1` |
 | 1.3 | Sign-up, email confirmation, sign-in, password reset, two-factor, account page |
 | 1.4 | Clinic creation, clinic switcher, navigation, clinic home, clinic settings (name) |
+| 1.5 | Branches: list, search, add, edit, archive, restore |
 
-66 unit and database tests and 47 browser tests passed on 24 Dec 2026, locally and in CI on GitHub.
+77 unit and database tests and 58 browser tests passed locally on 24 Dec 2026.
 
 **Not deployed anywhere.** The hosted Supabase project is empty; it was inspected and not changed.
 
-## Next: increment 1.5, branch management
+## Next: increment 1.6, invitations and members
 
-- List, add, edit and archive branches, under `/[clinic]/branches`; permission `branches.manage`.
-- The database already has the table, policies and rules: `BC002` refuses archiving the last active branch, `BC003` refuses an unknown time zone, and codes are unique per clinic.
-- Reuse the patterns of 1.4: `packages/domain/src/organization` (validation, explicit organization filter, `version` against outdated edits), `requireWorkspace` in every page and action, `features/clinic/forms.tsx`.
-- Decide with it whether the top bar needs its branch switcher now or in Phase 2, when something first depends on a branch.
-- Done when all five view states are tested, at 360 and 1440 px.
+- Members list, inviting by email, accepting an invitation, changing roles, suspending and reactivating. Permissions `members.read` and `members.manage`; actions are listed in `API_SPEC.md`.
+- The database already has the tables, policies and rules: `BC001` protects the last owner, `BC004` is the one answer for every invalid invitation, and nobody can grant more than they have. An invitation stores only the hash of its token.
+- Include the invitation-only sign-up switch (PRD, Q3).
+- Decide what happens to roles and open invitations limited to a branch when that branch is archived. Today nothing does.
+- Reuse the patterns of 1.5: `packages/domain/src/organization/branches.ts` (permission check, explicit filter, `version`), `apps/web/src/features/branches` (side panel, confirmation dialog, `useBranchAction`, which keeps typed text when the server cannot be reached), and `join` in `apps/web/e2e/support.ts`, which can then go through the interface.
+- The branch switcher waits for Phase 2, when a screen first depends on a branch.
+- Done when escalation attempts are refused through the server, and all five view states are tested at 360 and 1440 px.
 
-Then 1.6 invitations and members (with the invitation-only sign-up switch), 1.7 roles editor, 1.8 audit log, security headers, rate limits and monitoring, 1.9 platform mode. After that Phase 2, which starts the pilot.
+Then 1.7 roles editor, 1.8 audit log, security headers, rate limits and monitoring, 1.9 platform mode. After that Phase 2, which starts the pilot.
 
 ## Setting up a session
 

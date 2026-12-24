@@ -1,7 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { expectAccessible, newPerson } from "./support";
-
-const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+import { expect, test } from "@playwright/test";
+import { expectAccessible, fits, newPerson } from "./support";
 
 for (const path of ["/sign-in", "/sign-up", "/forgot-password", "/reset-password", "/auth/confirm", "/auth/confirm?token_hash=0123456789abcdef0123&type=signup", "/no-such-page"]) {
   test(`${path} is accessible and fits`, async ({ page }) => {

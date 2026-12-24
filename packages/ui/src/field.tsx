@@ -44,6 +44,10 @@ export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input {...useControl()} className={cn(control, className)} {...props} />;
 }
 
+export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
+  return <textarea rows={3} {...useControl()} className={cn(control, "py-2", className)} {...props} />;
+}
+
 export function PasswordInput({ showLabel, hideLabel, className, ...props }: Omit<ComponentProps<"input">, "type"> & { showLabel: string; hideLabel: string }) {
   const [visible, setVisible] = useState(false);
   return (

@@ -1,7 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectAccessible, newClinic, newPerson } from "./support";
+import { expectAccessible, fits, newClinic, newPerson } from "./support";
 
-const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 const clinicMenu = (page: Page) => page.getByRole("button", { name: /^Ganti klinik/ });
 
 test("creating a clinic opens it, and signing in later leads straight to it", async ({ page }) => {

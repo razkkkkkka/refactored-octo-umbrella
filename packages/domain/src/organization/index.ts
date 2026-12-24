@@ -4,13 +4,10 @@ import { z } from "zod";
 import type { Locale } from "../identity";
 import { fail, fromDatabaseError, ok, type Result } from "../shared/result";
 import { parse } from "../shared/validate";
+import { isVersion, versionInput } from "../shared/version";
+import { holdsForOrganization, timezones, type PermissionKey } from "./access";
 
-/** The pilot market. The database accepts any IANA zone and currency, so another country only needs more choices here. */
-export const timezones = ["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"] as const;
-export type Timezone = (typeof timezones)[number];
 const pilotCurrency = "IDR";
-
-export type PermissionKey = "organization.manage" | "branches.manage" | "members.read" | "members.manage" | "roles.manage" | "audit.read";
 
 const name = z.string().trim().min(2, "too_short").max(120, "too_long");
 
@@ -118,19 +115,18 @@ export function getWorkspace(db: Database, identity: Identity, slug: string): Pr
   });
 }
 
-const updateInput = z.object({ name, version: z.string().regex(/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d(\.\d+)?[+-]\d\d(:\d\d)?$/) });
+const updateInput = z.object({ name, version: versionInput });
 
 export async function updateOrganization(db: Database, identity: Identity, organizationId: string, input: unknown): Promise<Result<null>> {
   const parsed = parse(updateInput, input);
   if (!parsed.ok) return parsed;
   return db.withUser(identity, async (tx) => {
-    const allowed = await sql`select from app.orgs_with('organization.manage') as id where id = ${organizationId}`.execute(tx);
-    if (!allowed.rows.length) return fail("FORBIDDEN", "not_allowed");
+    if (!(await holdsForOrganization(tx, organizationId, "organization.manage"))) return fail("FORBIDDEN", "not_allowed");
     const changed = await tx
       .updateTable("organizations")
       .set({ name: parsed.data.name })
       .where("id", "=", organizationId)
-      .where(sql<boolean>`updated_at = ${parsed.data.version}::timestamptz`)
+      .where(isVersion(parsed.data.version))
       .executeTakeFirst();
     return changed.numUpdatedRows ? ok(null) : fail("CONFLICT", "changed_meanwhile");
   });

@@ -21,6 +21,7 @@ export default async function ClinicLayout({ params, children }: LayoutProps<"/[
   // An item appears when its module works and this person can use it.
   const items: NavigationItem[] = [
     { key: "overview", segment: null },
+    ...(workspace.can("branches.manage") ? [{ key: "branches", segment: "branches" } as const] : []),
     ...(workspace.can("organization.manage") ? [{ key: "settings", segment: "settings" } as const] : []),
   ];
   return (

@@ -1,3 +1,4 @@
+import type { AppError } from "@clinic-os/domain";
 import type { Messages } from "next-intl";
 
 export type ErrorKey = keyof Messages["errors"];
@@ -12,3 +13,15 @@ export interface FormState {
 
 export const idle: FormState = { status: "idle" };
 export const failed = (error: ErrorKey, values?: Record<string, string>): FormState => ({ status: "error", error, ...(values && { values }) });
+/** A refusal by a domain service. Its reasons are message keys. */
+export const refused = (error: AppError, values: Record<string, string>): FormState => ({
+  status: "error",
+  error: error.reason as ErrorKey,
+  fields: (error.fields ?? {}) as Record<string, ErrorKey>,
+  values,
+});
+
+export const text = (form: FormData, name: string) => {
+  const value = form.get(name);
+  return typeof value === "string" ? value : "";
+};

@@ -1,12 +1,12 @@
 "use client";
 
 import { cn } from "@clinic-os/ui";
-import { House, Settings } from "lucide-react";
+import { House, MapPin, Settings } from "lucide-react";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-const icons = { overview: House, settings: Settings };
+const icons = { overview: House, branches: MapPin, settings: Settings };
 export interface NavigationItem {
   key: keyof typeof icons;
   /** The path segment after the clinic's address, or null for the clinic's home. */

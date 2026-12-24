@@ -39,7 +39,12 @@
     "address_format": "Gunakan minimal 3 huruf kecil, angka atau tanda hubung, misalnya klinik-ayu.",
     "address_taken": "Alamat ini sudah dipakai. Coba yang lain, misalnya tambahkan nama kota.",
     "not_allowed": "Anda tidak punya izin untuk melakukan ini.",
-    "changed_meanwhile": "Orang lain baru saja mengubah data ini. Muat ulang halaman, lalu coba lagi."
+    "changed_meanwhile": "Orang lain baru saja mengubah data ini. Muat ulang halaman, lalu coba lagi.",
+    "not_found": "Data ini tidak ditemukan. Muat ulang halaman, lalu coba lagi.",
+    "last_branch": "Klinik harus punya minimal satu cabang aktif. Tambahkan cabang lain dulu.",
+    "code_format": "Gunakan 2 sampai 8 huruf atau angka, tanpa spasi.",
+    "code_taken": "Kode ini sudah dipakai cabang lain, mungkin yang sudah diarsipkan.",
+    "phone_invalid": "Tulis nomor lengkap, misalnya 0812 3456 7890."
   },
   "signIn": {
     "title": "Masuk",
@@ -142,6 +147,7 @@
   "shell": {
     "navigation": "Menu utama",
     "overview": "Beranda",
+    "branches": "Cabang",
     "settings": "Pengaturan",
     "account": "Akun Anda",
     "accountMenu": "Menu akun"
@@ -154,6 +160,41 @@
     "timezone": "Zona waktu",
     "access": "Akses Anda",
     "allBranches": "semua cabang"
+  },
+  "branches": {
+    "title": "Cabang",
+    "add": "Tambah cabang",
+    "added": "Cabang {name} ditambahkan.",
+    "edit": "Ubah",
+    "editTitle": "Ubah cabang",
+    "save": "Simpan",
+    "saved": "Cabang {name} disimpan.",
+    "name": "Nama cabang",
+    "code": "Kode cabang",
+    "codeHint": "2 sampai 8 huruf atau angka, misalnya KMG.",
+    "timezone": "Zona waktu",
+    "phone": "Telepon (opsional)",
+    "phoneHint": "Misalnya 0812 3456 7890.",
+    "address": "Alamat (opsional)",
+    "archive": "Arsipkan",
+    "archiveTitle": "Arsipkan cabang {name}?",
+    "archiveBody": "Cabang ini tidak tampil lagi di daftar cabang aktif. Datanya tetap tersimpan dan cabang bisa dipulihkan kapan saja.",
+    "archiveSubmit": "Arsipkan cabang",
+    "archived": "Cabang {name} diarsipkan.",
+    "restore": "Pulihkan",
+    "restored": "Cabang {name} aktif lagi.",
+    "show": "Tampilkan cabang",
+    "showActive": "Aktif",
+    "showArchived": "Diarsipkan",
+    "search": "Cari nama atau kode",
+    "searchSubmit": "Cari",
+    "emptyTitle": "Belum ada cabang yang diarsipkan",
+    "emptyBody": "Cabang yang sudah tidak beroperasi bisa diarsipkan. Cabang itu lalu muncul di sini.",
+    "emptyAction": "Lihat cabang aktif",
+    "noneTitle": "Tidak ada cabang yang cocok",
+    "noneActive": "Tidak ada cabang aktif dengan nama atau kode “{search}”.",
+    "noneArchived": "Tidak ada cabang yang diarsipkan dengan nama atau kode “{search}”.",
+    "noneAction": "Hapus pencarian"
   },
   "settings": {
     "title": "Pengaturan klinik",

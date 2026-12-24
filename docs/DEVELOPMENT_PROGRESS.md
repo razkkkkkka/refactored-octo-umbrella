@@ -1,7 +1,7 @@
 # Development progress
 
-**Current state:** Phase 1 in progress. Increments 1.0 to 1.4 are complete: people can create an account, secure it, create a clinic and move between clinics.
-**Next task:** increment 1.5, branch management.
+**Current state:** Phase 1 in progress. Increments 1.0 to 1.5 are complete: people can create an account, secure it, create a clinic, move between clinics and manage its branches.
+**Next task:** increment 1.6, members and invitations.
 
 ## Decisions by the owner, 24 Dec 2026
 
@@ -47,7 +47,7 @@ Each is small enough to review alone and leaves the project working.
 | 1.2 done | Tokens, fonts, Phase 1 components, component gallery (development only) | Contrast and accessibility checks pass |
 | 1.3 done | Sign-up, sign-in, reset, two-factor | End-to-end tests with the local mail catcher |
 | 1.4 done | Create organization, application shell, organization switching | Two organizations in two tabs stay separate |
-| 1.5 | Branch management | All five view states tested |
+| 1.5 done | Branch management | All five view states tested |
 | 1.6 | Members, invitations, suspension | Escalation attempts refused |
 | 1.7 | Roles and permission editor | Allowed and refused cases for every permission |
 | 1.8 | Audit log, security headers, rate limits, monitoring, review | Phase 1 criteria below all pass |
@@ -100,6 +100,24 @@ Each is small enough to review alone and leaves the project working.
 | Payment provider (Midtrans or Xendit) | 7, or 2 if deposits are needed | After Q6 | |
 
 ## Log
+
+### 24 Dec 2026: increment 1.5
+**Done**
+- Branches page for people with `branches.manage`: list, search by name or code, add, edit, archive, and restore from a list of archived branches.
+- Phone numbers can be typed the Indonesian way and are stored in international format.
+- Decided: the branch switcher in the top bar waits for Phase 2. No screen depends on a chosen branch yet, so it would be a control without effect.
+- Restoring was not in the original list. Without it a mistaken archive would be permanent, and the archived branch would keep its code out of reach.
+
+**Tested:** 77 unit and database tests and 58 browser tests. All five view states at 360 and 1440 px; the error state by really cutting the database connection of a second server. The actions were called from the owner's page with a colleague's and a stranger's session, and refused both. Removing the permission check, the outdated-page check, the clinic filter or the archived filter made tests fail.
+
+**Fixed on the way,** all found by the new outage test:
+- "Try again" on the error page only redrew the error. It now asks the server again.
+- The error page had no title.
+- A database connection lost while in use raised an uncaught exception in the server.
+
+**Known issues**
+- Archiving a branch does not touch the roles and open invitations limited to it. Decide with 1.6 what should happen to them.
+- If the server cannot be reached while saving, branch forms keep what was typed. The older forms (account, clinic settings) still show the error page instead.
 
 ### 24 Dec 2026: increment 1.4
 **Done**

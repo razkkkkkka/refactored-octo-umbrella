@@ -31,7 +31,7 @@ type Result<T> =
 | `RATE_LIMITED` | Try later |
 | `INTERNAL` | Unexpected; carries a reference ID and no detail |
 
-Lists use cursor pagination, default 25, maximum 100. Edits send the `updated_at` they were based on and get `CONFLICT` if someone else changed the record. Creating actions that could be double-submitted accept an idempotency key. Dates are ISO 8601 with offset; money is `{ amountMinor, currency }`.
+Lists use cursor pagination, default 25, maximum 100. The list of branches is the exception: it is short and loaded whole. Edits send the `updated_at` they were based on and get `CONFLICT` if someone else changed the record. Creating actions that could be double-submitted accept an idempotency key. Dates are ISO 8601 with offset; money is `{ amountMinor, currency }`.
 
 ## Phase 1 actions
 
@@ -44,7 +44,7 @@ Lists use cursor pagination, default 25, maximum 100. Edits send the `updated_at
 | `saveProfile` *Built* | own account | name, locale | |
 | `createClinic` *Built* | signed in, confirmed email, two-factor if set up | name, address, first branch name and time zone. Currency is IDR during the pilot | `CONFLICT` address in use or reserved |
 | `saveClinic` *Built: name* | `organization.manage` | name, version; later defaults and security settings | `CONFLICT` if someone else changed it first (`changed_meanwhile`) |
-| `createBranch`, `updateBranch`, `archiveBranch` | `branches.manage` | name, code, time zone, contact | `CONFLICT` code in use, or last active branch (`last_branch`) |
+| `createBranch`, `updateBranch`, `archiveBranch`, `restoreBranch` *Built* | `branches.manage` for the whole clinic | name, code, time zone, optional phone and address; version for all but `createBranch` | `CONFLICT` code in use, also by an archived branch (`code_taken`); last active branch (`last_branch`); someone else changed it first (`changed_meanwhile`) |
 | `inviteMember` | `members.manage` | email, role, branch or whole organization | `FORBIDDEN` if granting more than own access; `CONFLICT` already a member |
 | `resendInvitation`, `revokeInvitation` | `members.manage` | invitation | |
 | `acceptInvitation` | signed in, matching email | token | `NOT_FOUND` for expired, used or revoked |

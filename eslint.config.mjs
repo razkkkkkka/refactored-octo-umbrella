@@ -26,6 +26,8 @@ export default tseslint.config(
   layer(["packages/ui/**"], [internals, driver, forbid(["@clinic-os/db", "@clinic-os/domain", "kysely"], "Components receive data; they do not fetch it.")]),
   layer(["apps/web/**"], [internals, driver, forbid(["@clinic-os/db", "kysely"], "Go through @clinic-os/domain. Only src/server may touch the database.")]),
   layer(["apps/web/src/server/**"], [internals, driver]),
+  // Browser tests prepare, as a real person, what the interface cannot do yet.
+  layer(["apps/web/e2e/**"], [internals, driver]),
   {
     files: ["apps/web/**/*.{ts,tsx}"],
     plugins: { "@next/next": next, "react-hooks": reactHooks },

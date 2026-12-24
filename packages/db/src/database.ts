@@ -26,6 +26,8 @@ export function createDatabase(config: { clinicUrl: string; platformUrl: string;
     const pool = new pg.Pool({ connectionString, max: config.maxConnections ?? 5, connectionTimeoutMillis: 5_000 });
     // Without a listener, a dropped idle connection would crash the process. The pool replaces it.
     pool.on("error", () => undefined);
+    // The same for a connection in use. Its running query still fails and reports the problem.
+    pool.on("connect", (client) => client.on("error", () => undefined));
     return new Kysely<DB>({ dialect: new PostgresDialect({ pool }) });
   };
   const clinic = connect(config.clinicUrl);
