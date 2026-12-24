@@ -12,3 +12,13 @@ export async function holdsForOrganization(tx: Tx, organizationId: string, permi
   const { rows } = await sql`select from app.orgs_with(${permission}) as id where id = ${organizationId}`.execute(tx);
   return rows.length > 0;
 }
+
+/** Whether the caller holds this permission for the whole clinic or for at least one of its branches. */
+export async function holdsSomewhere(tx: Tx, organizationId: string, permission: PermissionKey): Promise<boolean> {
+  const { rows } = await sql`select from app.orgs_with_any_scope(${permission}) as id where id = ${organizationId}`.execute(tx);
+  return rows.length > 0;
+}
+
+/** Whether the caller may hand out, or take back, this role at this scope. No branch means the whole clinic. */
+export const canGrantRole = (organizationId: string, roleId: string, branchId: string | null) =>
+  sql<boolean>`app.can_grant_role(${organizationId}, ${roleId}, ${branchId})`;

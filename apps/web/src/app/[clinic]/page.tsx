@@ -27,7 +27,7 @@ export default async function Page({ params }: PageProps<"/[clinic]">) {
         <CardTitle>{t("access")}</CardTitle>
         <ul className="grid gap-2">
           {workspace.access.map((a) => (
-            <li key={`${a.role}:${a.branch}`}><span className="font-semibold">{a.role}</span>, {a.branch ?? t("allBranches")}</li>
+            <li key={`${a.role}:${a.branch}`}><span className="font-semibold">{a.role}</span>, {a.branch ?? t("allBranches")}{a.resting ? ` (${t("resting")})` : null}</li>
           ))}
         </ul>
       </Card>

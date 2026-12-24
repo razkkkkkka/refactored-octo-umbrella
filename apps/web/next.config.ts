@@ -3,7 +3,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const config: NextConfig = {
   transpilePackages: ["@clinic-os/db", "@clinic-os/domain", "@clinic-os/ui"],
-  serverExternalPackages: ["pg"],
+  serverExternalPackages: ["pg", "nodemailer"],
   poweredByHeader: false,
 };
 

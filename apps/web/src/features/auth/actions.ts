@@ -3,9 +3,12 @@
 import { getLocale } from "next-intl/server";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { locales, parse } from "@clinic-os/domain";
+import { isInvited, locales, parse } from "@clinic-os/domain";
 import type { z } from "zod";
 import { localeCookie } from "@/i18n/request";
+import { database } from "@/server/database";
+import { env } from "@/server/env";
+import { keptInvitation } from "@/server/invitation";
 import { getSession, mayResetPassword, needsSecondFactor, requireSession } from "@/server/session";
 import { auth } from "@/server/supabase";
 import { failed, type ErrorKey, type FormState } from "../form-state";
@@ -31,6 +34,7 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
   const input = read(signUpInput, form);
   if ("state" in input) return input.state;
   const { fullName, email, password } = input.data;
+  if (env().SIGN_UP === "invitation" && !(await isInvited(database(), (await keptInvitation()) ?? "", email))) return failed("invited_only", input.values);
   const { error } = await (await auth()).signUp({ email, password, options: { data: { full_name: fullName, locale: await getLocale() } } });
   if (error && !revealsAccount(error)) return failed(authErrorKey(error), input.values);
   return { status: "done", values: { email } };

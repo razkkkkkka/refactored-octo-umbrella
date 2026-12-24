@@ -22,7 +22,8 @@
   "edge_runtime": { "enabled": false },
   "analytics": { "enabled": false },
 
-  "local_smtp": { "enabled": true, "port": 54324 },
+  // Catches every email. Auth reaches it by itself; the application sends its own emails to smtp_port.
+  "local_smtp": { "enabled": true, "port": 54324, "smtp_port": 54325 },
 
   "auth": {
     "enabled": true,

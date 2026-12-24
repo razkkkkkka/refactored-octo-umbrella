@@ -8,13 +8,15 @@ import { redirect } from "next/navigation";
 import { PlainHeader } from "@/features/shell/plain-header";
 import { TextLink } from "@/features/text-link";
 import { database } from "@/server/database";
+import { keptInvitation } from "@/server/invitation";
 import { requireSession } from "@/server/session";
 
 export const generateMetadata = async (): Promise<Metadata> => ({ title: (await getTranslations("clinics"))("title") });
 
-/** Leads to the person's clinic. Asks only when there is more than one. */
+/** Leads to an invitation opened before signing in, or to the person's clinic. Asks only when there is more than one. */
 export default async function Page() {
   const { identity } = await requireSession();
+  if (await keptInvitation()) redirect("/invite");
   const [clinics, t] = await Promise.all([listMyOrganizations(database(), identity), getTranslations("clinics")]);
   if (clinics.length === 0) redirect("/onboarding");
   if (clinics.length === 1) redirect(`/${clinics[0]!.slug}`);

@@ -40,7 +40,9 @@ Rules against privilege escalation:
 - Nobody can grant a permission they do not hold, or a scope wider than their own.
 - Only an owner can make or remove an owner. The last active owner cannot be removed or suspended.
 - People cannot change their own role assignments.
-- Invitations are bound to an email address, single-use, expire after 7 days, and only a hash is stored.
+- Invitations are bound to an email address, single-use, expire after 7 days, and only a hash is stored. *Built in 1.6.* The clinic's name is shown only to the signed-in person the invitation was sent to; a link alone reveals nothing. While someone signs in or creates an account, the token waits in a cookie that scripts cannot read.
+- A role limited to an archived branch gives nothing until the branch is restored.
+- Members' email addresses are shown only to people who manage members.
 
 ## Accounts
 
@@ -52,6 +54,7 @@ Supabase Auth with verified email. *Built in 1.3; each point has a test unless n
 - **Emailed links** act on a button press, so mail scanners that open links do not use them up. Each works once.
 - **Account discovery:** sign-up, resend and reset answer the same for known and unknown addresses, including when Auth itself would not. Response times are not equalized; a careful observer might still measure a difference.
 - **Rate limits:** Supabase Auth limits attempts per visitor address. All requests come from our server, so it passes on the visitor's address, using the secret key in one server-only file. *Not yet tested: this must be switched on in the hosted project (Authentication, Rate Limits) and verified there.*
+- **Sign-up by invitation only:** the setting `SIGN_UP=invitation` lets only people with an open invitation create an account, with the address it was sent to. Off for now. It does not limit who creates clinics, and it is checked by our server: Auth itself would still accept a sign-up from someone holding the project's publishable key, which we never send to browsers.
 - **Lost authenticator:** there is no self-service recovery yet. Decide the procedure before the pilot.
 
 ## Super Admin

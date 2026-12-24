@@ -11,7 +11,8 @@
     "signOut": "Keluar",
     "backToSignIn": "Kembali ke halaman masuk",
     "cancel": "Batal",
-    "close": "Tutup"
+    "close": "Tutup",
+    "back": "Kembali"
   },
   "errors": {
     "check_fields": "Periksa kembali isian yang ditandai.",
@@ -44,7 +45,21 @@
     "last_branch": "Klinik harus punya minimal satu cabang aktif. Tambahkan cabang lain dulu.",
     "code_format": "Gunakan 2 sampai 8 huruf atau angka, tanpa spasi.",
     "code_taken": "Kode ini sudah dipakai cabang lain, mungkin yang sudah diarsipkan.",
-    "phone_invalid": "Tulis nomor lengkap, misalnya 0812 3456 7890."
+    "phone_invalid": "Tulis nomor lengkap, misalnya 0812 3456 7890.",
+    "reference_missing": "Data yang dipilih sudah tidak ada. Muat ulang halaman, lalu coba lagi.",
+    "already_exists": "Data ini sudah ada.",
+    "last_owner": "Klinik harus punya minimal satu pemilik aktif.",
+    "unknown_timezone": "Zona waktu ini tidak dikenal.",
+    "invitation_not_valid": "Undangan ini tidak bisa dipakai. Mungkin sudah dipakai, dibatalkan, kedaluwarsa, atau dikirim ke email lain.",
+    "branch_archived": "Cabang ini sudah diarsipkan. Pilih cabang lain.",
+    "beyond_own_access": "Anda hanya bisa mengatur akses yang Anda miliki sendiri.",
+    "own_access": "Anda tidak bisa mengubah akses Anda sendiri. Minta pemilik atau admin lain.",
+    "owner_only": "Hanya pemilik yang bisa melakukan ini pada pemilik lain.",
+    "role_required": "Pilih minimal satu peran. Untuk menghentikan akses, tangguhkan anggota ini.",
+    "already_member": "Email ini milik anggota klinik ini. Cari di daftar anggota aktif atau yang ditangguhkan.",
+    "already_invited": "Email ini sudah punya undangan yang masih terbuka.",
+    "invited_only": "Pendaftaran hanya untuk yang diundang. Gunakan email yang menerima undangan.",
+    "email_not_sent": "Undangan tersimpan, tetapi emailnya gagal dikirim. Coba kirim ulang sebentar lagi."
   },
   "signIn": {
     "title": "Masuk",
@@ -65,7 +80,8 @@
     "sentTitle": "Periksa email Anda",
     "sentBody": "Kami mengirim tautan ke {email}. Buka tautan itu untuk mengaktifkan akun. Jika tidak ada, periksa folder spam. Jika email ini sudah pernah terdaftar, langsung masuk saja.",
     "resend": "Kirim ulang",
-    "resent": "Jika akun ini belum aktif, tautannya ada di email Anda. Tautan baru bisa diminta lagi setelah satu menit."
+    "resent": "Jika akun ini belum aktif, tautannya ada di email Anda. Tautan baru bisa diminta lagi setelah satu menit.",
+    "invitedOnly": "Pendaftaran hanya untuk yang diundang. Buka tautan di email undangan Anda."
   },
   "forgot": {
     "title": "Lupa kata sandi",
@@ -131,7 +147,7 @@
     "branchHint": "Misalnya nama kota atau jalan.",
     "timezone": "Zona waktu cabang",
     "submit": "Buat klinik",
-    "invited": "Bergabung dengan klinik yang sudah ada? Minta pemiliknya mengundang email ini: {email}."
+    "invited": "Bergabung dengan klinik yang sudah ada? Buka tautan di email undangannya. Belum menerima? Minta pemiliknya mengundang {email}."
   },
   "timezones": {
     "Asia/Jakarta": "WIB (Jakarta, Surabaya)",
@@ -148,6 +164,7 @@
     "navigation": "Menu utama",
     "overview": "Beranda",
     "branches": "Cabang",
+    "members": "Tim",
     "settings": "Pengaturan",
     "account": "Akun Anda",
     "accountMenu": "Menu akun"
@@ -159,7 +176,8 @@
     "code": "Kode",
     "timezone": "Zona waktu",
     "access": "Akses Anda",
-    "allBranches": "semua cabang"
+    "allBranches": "semua cabang",
+    "resting": "cabang diarsipkan"
   },
   "branches": {
     "title": "Cabang",
@@ -178,7 +196,7 @@
     "address": "Alamat (opsional)",
     "archive": "Arsipkan",
     "archiveTitle": "Arsipkan cabang {name}?",
-    "archiveBody": "Cabang ini tidak tampil lagi di daftar cabang aktif. Datanya tetap tersimpan dan cabang bisa dipulihkan kapan saja.",
+    "archiveBody": "Cabang ini tidak tampil lagi di daftar cabang aktif. Undangan yang masih terbuka untuk cabang ini dibatalkan, dan akses yang khusus untuk cabang ini berhenti sampai cabang dipulihkan. Datanya tetap tersimpan.",
     "archiveSubmit": "Arsipkan cabang",
     "archived": "Cabang {name} diarsipkan.",
     "restore": "Pulihkan",
@@ -196,6 +214,85 @@
     "noneArchived": "Tidak ada cabang yang diarsipkan dengan nama atau kode “{search}”.",
     "noneAction": "Hapus pencarian"
   },
+  "members": {
+    "title": "Tim",
+    "invite": "Undang anggota",
+    "emailHint": "Undangan hanya berlaku untuk email ini, selama 7 hari.",
+    "role": "Peran",
+    "chooseRole": "Pilih peran",
+    "scope": "Berlaku di",
+    "allBranches": "Semua cabang",
+    "invited": "Undangan dikirim ke {email}.",
+    "you": "Anda",
+    "noName": "Tanpa nama",
+    "noRoles": "Tanpa peran",
+    "resting": "cabang diarsipkan",
+    "edit": "Ubah peran",
+    "editTitle": "Ubah peran {name}",
+    "roleNumber": "Peran {number}",
+    "addRole": "Tambah peran",
+    "removeRole": "Hapus",
+    "locked": "Di luar akses Anda",
+    "save": "Simpan peran",
+    "saved": "Peran {name} disimpan.",
+    "suspend": "Tangguhkan",
+    "suspendTitle": "Tangguhkan {name}?",
+    "suspendBody": "Orang ini langsung kehilangan akses ke klinik ini, dan undangan terbuka yang dikirimnya dibatalkan. Perannya tetap tersimpan jika nanti diaktifkan lagi.",
+    "suspendSubmit": "Tangguhkan anggota",
+    "suspended": "{name} ditangguhkan.",
+    "reactivate": "Aktifkan lagi",
+    "reactivated": "{name} aktif lagi.",
+    "show": "Tampilkan",
+    "showActive": "Aktif",
+    "showSuspended": "Ditangguhkan",
+    "showInvitations": "Undangan",
+    "search": "Cari nama",
+    "searchWithEmail": "Cari nama atau email",
+    "searchEmail": "Cari email",
+    "searchSubmit": "Cari",
+    "noneTitle": "Tidak ada yang cocok",
+    "noneActive": "Tidak ada anggota aktif yang cocok dengan “{search}”.",
+    "noneSuspended": "Tidak ada anggota yang ditangguhkan yang cocok dengan “{search}”.",
+    "noneInvitations": "Tidak ada undangan yang cocok dengan “{search}”.",
+    "noneAction": "Hapus pencarian",
+    "suspendedEmptyTitle": "Tidak ada anggota yang ditangguhkan",
+    "suspendedEmptyBody": "Anggota yang aksesnya Anda hentikan muncul di sini dan bisa diaktifkan lagi.",
+    "suspendedEmptyAction": "Lihat anggota aktif",
+    "invitationsEmptyTitle": "Tidak ada undangan terbuka",
+    "invitationsEmptyBody": "Undangan yang belum diterima muncul di sini. Mulai dengan tombol “Undang anggota”.",
+    "invitedBy": "Diundang oleh {name}",
+    "validUntil": "berlaku sampai {date}",
+    "expired": "Kedaluwarsa",
+    "resend": "Kirim ulang",
+    "resent": "Undangan baru dikirim ke {email}. Tautan lama tidak berlaku lagi.",
+    "revoke": "Batalkan",
+    "revokeTitle": "Batalkan undangan untuk {email}?",
+    "revokeBody": "Tautan di emailnya tidak bisa dipakai lagi.",
+    "revokeSubmit": "Batalkan undangan",
+    "revoked": "Undangan untuk {email} dibatalkan.",
+    "nextPage": "Halaman berikutnya",
+    "firstPage": "Kembali ke halaman pertama"
+  },
+  "invitation": {
+    "title": "Undangan",
+    "visitorBody": "Anda diundang bergabung dengan sebuah klinik. Lanjutkan dengan email yang menerima undangan ini.",
+    "signIn": "Saya sudah punya akun",
+    "signUp": "Buat akun baru",
+    "continue": "Lanjutkan",
+    "joinTitle": "Bergabung dengan {clinic}",
+    "joinBody": "Anda masuk sebagai {email}.",
+    "role": "Peran Anda",
+    "join": "Gabung",
+    "later": "Jangan sekarang",
+    "switchAccount": "Masuk dengan akun lain"
+  },
+  "invitationEmail": {
+    "subject": "Undangan bergabung dengan {clinic}",
+    "body": "{inviter} mengundang Anda bergabung dengan {clinic} di Beauty Clinic OS sebagai {role}.",
+    "action": "Buka undangan",
+    "note": "Tautan ini berlaku 7 hari, sekali pakai, dan hanya untuk {email}.",
+    "ignore": "Jika Anda tidak mengenal pengirimnya, abaikan email ini."
+  },
   "settings": {
     "title": "Pengaturan klinik",
     "details": "Data klinik",
@@ -208,6 +305,8 @@
     "permissionBody": "Minta pemilik atau admin klinik jika Anda membutuhkannya.",
     "mfaTitle": "Klinik ini mewajibkan verifikasi dua langkah",
     "mfaBody": "Aktifkan di halaman akun Anda, lalu buka klinik ini lagi.",
-    "mfaAction": "Buka akun Anda"
+    "mfaAction": "Buka akun Anda",
+    "restingTitle": "Akses Anda sedang tidak aktif",
+    "restingBody": "Mungkin cabang Anda sudah diarsipkan. Hubungi pemilik atau admin klinik ini."
   }
 }

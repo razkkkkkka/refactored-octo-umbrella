@@ -1,7 +1,7 @@
 # Development progress
 
-**Current state:** Phase 1 in progress. Increments 1.0 to 1.5 are complete: people can create an account, secure it, create a clinic, move between clinics and manage its branches.
-**Next task:** increment 1.6, members and invitations.
+**Current state:** Phase 1 in progress. Increments 1.0 to 1.6 are complete: people can create an account, secure it, create a clinic, manage its branches, and invite and manage its team.
+**Next task:** increment 1.7, roles and permission editor.
 
 ## Decisions by the owner, 24 Dec 2026
 
@@ -12,12 +12,14 @@
 5. The database stays in Tokyo.
 6. The product specification is complete as received.
 7. The GitHub repository may be public.
+8. Archiving a branch cancels its open invitations. Roles limited to it are kept and work again when it is restored.
+9. The switch for sign-up by invitation only is built, and stays off for now.
 
 ## Needed from the owner
 
 | | What | When |
 |---|---|---|
-| 2 | Before the first deployment, in the Supabase dashboard: switch off the Data API, switch on visitor address forwarding for rate limits, set the email sender | Before the first deployment |
+| 2 | Before the first deployment, in the Supabase dashboard: switch off the Data API, switch on visitor address forwarding for rate limits, set the email sender. In the hosting environment: `SMTP_URL` and `EMAIL_FROM` for our own emails | Before the first deployment |
 | 3 | An Indonesian lawyer for the questions in SECURITY, Indonesia; PSE registration | Start during Phase 1 |
 | 4 | Meta business verification and app review | Start during Phase 1 |
 
@@ -48,7 +50,7 @@ Each is small enough to review alone and leaves the project working.
 | 1.3 done | Sign-up, sign-in, reset, two-factor | End-to-end tests with the local mail catcher |
 | 1.4 done | Create organization, application shell, organization switching | Two organizations in two tabs stay separate |
 | 1.5 done | Branch management | All five view states tested |
-| 1.6 | Members, invitations, suspension | Escalation attempts refused |
+| 1.6 done | Members, invitations, suspension | Escalation attempts refused |
 | 1.7 | Roles and permission editor | Allowed and refused cases for every permission |
 | 1.8 | Audit log, security headers, rate limits, monitoring, review | Phase 1 criteria below all pass |
 | 1.9 | Platform mode: switch for staff accounts, list of clinics with totals | Refused without a staff record or two-factor |
@@ -101,6 +103,25 @@ Each is small enough to review alone and leaves the project working.
 
 ## Log
 
+### 24 Dec 2026: increment 1.6
+**Done**
+- Team page for everyone with `members.read`: active and suspended members, search, pages of 25. People with `members.manage` also see email addresses and open invitations.
+- Inviting by email, resending, cancelling, and accepting, also for people who first create an account, change account or pass two-factor.
+- Changing roles, one or several per person, each for the whole clinic or one branch. Suspending and reactivating.
+- Archiving a branch cancels its open invitations. Roles limited to it rest and return with it. Someone left without any access is told so.
+- Sign-up by invitation only: built, off (`SIGN_UP`).
+- The application sends its own emails over SMTP (`SMTP_URL`, `EMAIL_FROM`); locally into the test mailbox.
+
+**Tested:** 106 unit and database tests and 80 browser tests. All five view states at 360 and 1440 px. The actions were called from the owner's page with a branch manager's and a stranger's session, and refused both. Each of 15 protections was removed once, and a test failed each time; the clinic filter on the member list first went unnoticed and now has its own test.
+
+**Fixed on the way:** two people changing owners or suspending each other at the same moment could end in a database deadlock, shown as an unexpected error. The old test accepted that; it no longer does.
+
+**Known issues**
+- Nothing limits how many invitation emails a clinic can send yet (1.8, rate limits).
+- Taking away someone's right to invite leaves the invitations they already sent open. Suspending them does cancel those. They are visible in the list and can be cancelled there.
+- Invitation emails use the sender's language, because the receiver's is unknown.
+- With sign-up by invitation only, the owner of a new clinic has no way in. Decide this before switching it on.
+
 ### 24 Dec 2026: increment 1.5
 **Done**
 - Branches page for people with `branches.manage`: list, search by name or code, add, edit, archive, and restore from a list of archived branches.
@@ -116,7 +137,7 @@ Each is small enough to review alone and leaves the project working.
 - A database connection lost while in use raised an uncaught exception in the server.
 
 **Known issues**
-- Archiving a branch does not touch the roles and open invitations limited to it. Decide with 1.6 what should happen to them.
+- Archiving a branch does not touch the roles and open invitations limited to it. *Solved in 1.6.*
 - If the server cannot be reached while saving, branch forms keep what was typed. The older forms (account, clinic settings) still show the error page instead.
 
 ### 24 Dec 2026: increment 1.4

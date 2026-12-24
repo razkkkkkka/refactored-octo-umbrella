@@ -2,7 +2,7 @@ import { sqlState, type Database, type Identity, type Tx } from "@clinic-os/db";
 import { sql } from "kysely";
 import { z } from "zod";
 import { fail, fromDatabaseError, ok, type Result } from "../shared/result";
-import { parse } from "../shared/validate";
+import { isId, parse } from "../shared/validate";
 import { isVersion, versionColumn, versionInput } from "../shared/version";
 import { holdsForOrganization, timezones } from "./access";
 
@@ -20,7 +20,6 @@ const branchInput = z.object({
   address: z.string().transform((s) => s.replace(/\r\n?/g, "\n").trim()).pipe(z.string().max(500, "too_long")),
 });
 const changeInput = z.object({ version: versionInput });
-const isId = (id: unknown) => z.guid().safeParse(id).success;
 
 export interface Branch {
   id: string;
@@ -67,7 +66,10 @@ export async function updateBranch(db: Database, identity: Identity, organizatio
   return change(db, identity, organizationId, branchId, parsed.data.version, false, columns(parsed.data));
 }
 
-/** Hides the branch from daily use. Its records stay, and so does its code. The database refuses the last active one. */
+/**
+ * Hides the branch from daily use. Its records stay, and so does its code. The database refuses the last active one,
+ * cancels open invitations to it, and lets roles limited to it rest until the branch is restored.
+ */
 export async function archiveBranch(db: Database, identity: Identity, organizationId: string, branchId: string, input: unknown): Promise<Result<null>> {
   const parsed = parse(changeInput, input);
   if (!parsed.ok) return parsed;

@@ -39,7 +39,9 @@ describe("the last owner", () => {
       const c = await clinic();
       const second = await member(c, "owner");
       const first = await memberIdOf(c, c.owner);
-      await Promise.all([refusal(suspend(c.owner, second.memberId)), refusal(suspend(second, first))]);
+      const outcome = await Promise.all([refusal(suspend(c.owner, second.memberId)), refusal(suspend(second, first))]);
+      // Refused by the rule, not because the two requests blocked each other.
+      expect(outcome).not.toContain("40P01");
       const { rows } = await admin.query("select count(*)::int as n from organization_members where organization_id = $1 and status = 'active'", [c.id]);
       expect(rows[0].n).toBe(1);
     }

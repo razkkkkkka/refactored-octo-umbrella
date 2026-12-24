@@ -22,6 +22,7 @@ export default async function ClinicLayout({ params, children }: LayoutProps<"/[
   const items: NavigationItem[] = [
     { key: "overview", segment: null },
     ...(workspace.can("branches.manage") ? [{ key: "branches", segment: "branches" } as const] : []),
+    ...(workspace.canSomewhere("members.read") ? [{ key: "members", segment: "members" } as const] : []),
     ...(workspace.can("organization.manage") ? [{ key: "settings", segment: "settings" } as const] : []),
   ];
   return (
@@ -43,6 +44,8 @@ export default async function ClinicLayout({ params, children }: LayoutProps<"/[
         <main className="grid gap-6 px-4 py-6 md:p-8">
           {workspace.secondFactorRequired ? (
             <EmptyState title={b("mfaTitle")} action={<TextLink href="/account">{b("mfaAction")}</TextLink>}>{b("mfaBody")}</EmptyState>
+          ) : workspace.withoutAccess ? (
+            <EmptyState title={b("restingTitle")}>{b("restingBody")}</EmptyState>
           ) : (
             children
           )}

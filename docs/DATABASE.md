@@ -33,7 +33,7 @@ Status: **accepted, 24 Dec 2026**. PostgreSQL on Supabase. Phase 1 is built: `su
 
 ## Core RLS pattern
 
-`app.my_grants()` is the single definition of what a person may do: active member, active organization, two-factor if the clinic requires it or the person has set it up. Helpers built on it answer "where does this person hold this permission?" as a set, so Postgres evaluates them once per query instead of once per row:
+`app.my_grants()` is the single definition of what a person may do: active member, active organization, branch not archived for roles limited to one, two-factor if the clinic requires it or the person has set it up. Helpers built on it answer "where does this person hold this permission?" as a set, so Postgres evaluates them once per query instead of once per row:
 
 ```sql
 app.orgs_with('customers.read')       -- organizations, organization-wide grants only
@@ -69,7 +69,7 @@ Checked locally on Supabase's own images: custom login roles work through the tr
 | `audit_logs` | `branch_id`, `actor_type` user/ai/system/platform, `actor_id`, `action`, `entity_type`, `entity_id`, `changes`, `request_id` | Written by triggers in the same transaction; updates and deletes are refused even for the database owner. Personal fields are logged by name only |
 | `platform.staff` | `user_id`, `status` | Who may enter platform mode |
 
-Rules enforced by the database, with error codes the domain layer translates: one active owner (`BC001`) and one active branch (`BC002`) always remain, even under simultaneous requests; time zones must exist (`BC003`); invitations fail with one indistinguishable error (`BC004`). Suspending a person revokes their open invitations. Update grants name columns, so `organization_id`, `status` and similar fields cannot be changed by an ordinary edit. `app.create_organization` creates organization, first branch, roles and owner in one transaction.
+Rules enforced by the database, with error codes the domain layer translates: one active owner (`BC001`) and one active branch (`BC002`) always remain, even under simultaneous requests; time zones must exist (`BC003`); invitations fail with one indistinguishable error (`BC004`); nobody can be invited to an archived branch (`BC005`). Suspending a person revokes the open invitations they sent. Archiving a branch revokes the open invitations to it and rests the roles limited to it; restoring brings back the roles, not the invitations. A new invitation replaces an expired one to the same address. Rules that lock the organization use `for no key update`: rows that refer to it hold a key share, and a plain `for update` makes simultaneous changes deadlock. Update grants name columns, so `organization_id`, `status` and similar fields cannot be changed by an ordinary edit. `app.create_organization` creates organization, first branch, roles and owner in one transaction.
 
 `users` in the brief is Supabase's `auth.users` plus `profiles`.
 

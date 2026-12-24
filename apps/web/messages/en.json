@@ -11,7 +11,8 @@
     "signOut": "Sign out",
     "backToSignIn": "Back to sign in",
     "cancel": "Cancel",
-    "close": "Close"
+    "close": "Close",
+    "back": "Back"
   },
   "errors": {
     "check_fields": "Check the marked fields.",
@@ -44,7 +45,21 @@
     "last_branch": "A clinic needs at least one active branch. Add another branch first.",
     "code_format": "Use 2 to 8 letters or digits, without spaces.",
     "code_taken": "Another branch already uses this code, possibly an archived one.",
-    "phone_invalid": "Enter the full number, such as 0812 3456 7890."
+    "phone_invalid": "Enter the full number, such as 0812 3456 7890.",
+    "reference_missing": "Something you chose no longer exists. Reload the page and try again.",
+    "already_exists": "This already exists.",
+    "last_owner": "A clinic needs at least one active owner.",
+    "unknown_timezone": "This time zone is not known.",
+    "invitation_not_valid": "This invitation cannot be used. It may have been used, cancelled, expired or sent to another email address.",
+    "branch_archived": "This branch has been archived. Choose another one.",
+    "beyond_own_access": "You can only give or take away access that you have yourself.",
+    "own_access": "You cannot change your own access. Ask an owner or another admin.",
+    "owner_only": "Only an owner can do this to another owner.",
+    "role_required": "Choose at least one role. To stop access, suspend this member.",
+    "already_member": "This email belongs to a member of this clinic. Look among the active or suspended members.",
+    "already_invited": "This email address already has an open invitation.",
+    "invited_only": "Sign-up is by invitation only. Use the email address that received the invitation.",
+    "email_not_sent": "The invitation is saved, but its email could not be sent. Try resending it in a moment."
   },
   "signIn": {
     "title": "Sign in",
@@ -65,7 +80,8 @@
     "sentTitle": "Check your email",
     "sentBody": "We sent a link to {email}. Open it to activate your account. If you cannot find it, check your spam folder. If this address already has an account, just sign in.",
     "resend": "Send again",
-    "resent": "If this account is not active yet, the link is in your inbox. You can ask for another after a minute."
+    "resent": "If this account is not active yet, the link is in your inbox. You can ask for another after a minute.",
+    "invitedOnly": "Sign-up is by invitation only. Open the link in your invitation email."
   },
   "forgot": {
     "title": "Forgot your password",
@@ -131,7 +147,7 @@
     "branchHint": "For example the city or street.",
     "timezone": "Time zone of the branch",
     "submit": "Create clinic",
-    "invited": "Joining an existing clinic? Ask its owner to invite this email: {email}."
+    "invited": "Joining an existing clinic? Open the link in its invitation email. Not received one? Ask the owner to invite {email}."
   },
   "timezones": {
     "Asia/Jakarta": "WIB (Jakarta, Surabaya)",
@@ -148,6 +164,7 @@
     "navigation": "Main menu",
     "overview": "Home",
     "branches": "Branches",
+    "members": "Team",
     "settings": "Settings",
     "account": "Your account",
     "accountMenu": "Account menu"
@@ -159,7 +176,8 @@
     "code": "Code",
     "timezone": "Time zone",
     "access": "Your access",
-    "allBranches": "all branches"
+    "allBranches": "all branches",
+    "resting": "branch archived"
   },
   "branches": {
     "title": "Branches",
@@ -178,7 +196,7 @@
     "address": "Address (optional)",
     "archive": "Archive",
     "archiveTitle": "Archive the {name} branch?",
-    "archiveBody": "This branch no longer appears among the active branches. Its records stay, and you can restore it at any time.",
+    "archiveBody": "This branch no longer appears among the active branches. Open invitations to it are cancelled, and access limited to it stops until you restore the branch. Its records stay.",
     "archiveSubmit": "Archive branch",
     "archived": "{name} branch archived.",
     "restore": "Restore",
@@ -196,6 +214,85 @@
     "noneArchived": "No archived branch has “{search}” in its name or code.",
     "noneAction": "Clear search"
   },
+  "members": {
+    "title": "Team",
+    "invite": "Invite member",
+    "emailHint": "The invitation works for this address only, for 7 days.",
+    "role": "Role",
+    "chooseRole": "Choose a role",
+    "scope": "Applies to",
+    "allBranches": "All branches",
+    "invited": "Invitation sent to {email}.",
+    "you": "You",
+    "noName": "No name",
+    "noRoles": "No role",
+    "resting": "branch archived",
+    "edit": "Change roles",
+    "editTitle": "Change roles of {name}",
+    "roleNumber": "Role {number}",
+    "addRole": "Add role",
+    "removeRole": "Remove",
+    "locked": "Beyond your access",
+    "save": "Save roles",
+    "saved": "Roles of {name} saved.",
+    "suspend": "Suspend",
+    "suspendTitle": "Suspend {name}?",
+    "suspendBody": "This person loses access to this clinic at once, and open invitations they sent are cancelled. Their roles are kept in case you reactivate them.",
+    "suspendSubmit": "Suspend member",
+    "suspended": "{name} is suspended.",
+    "reactivate": "Reactivate",
+    "reactivated": "{name} is active again.",
+    "show": "Show",
+    "showActive": "Active",
+    "showSuspended": "Suspended",
+    "showInvitations": "Invitations",
+    "search": "Search by name",
+    "searchWithEmail": "Search by name or email",
+    "searchEmail": "Search by email",
+    "searchSubmit": "Search",
+    "noneTitle": "No matches",
+    "noneActive": "No active member matches “{search}”.",
+    "noneSuspended": "No suspended member matches “{search}”.",
+    "noneInvitations": "No invitation matches “{search}”.",
+    "noneAction": "Clear search",
+    "suspendedEmptyTitle": "No suspended members",
+    "suspendedEmptyBody": "Members whose access was stopped appear here and can be reactivated.",
+    "suspendedEmptyAction": "See active members",
+    "invitationsEmptyTitle": "No open invitations",
+    "invitationsEmptyBody": "Invitations that have not been accepted yet appear here. Start with the “Invite member” button.",
+    "invitedBy": "Invited by {name}",
+    "validUntil": "valid until {date}",
+    "expired": "Expired",
+    "resend": "Resend",
+    "resent": "New invitation sent to {email}. The earlier link no longer works.",
+    "revoke": "Cancel invitation",
+    "revokeTitle": "Cancel the invitation for {email}?",
+    "revokeBody": "The link in the email stops working.",
+    "revokeSubmit": "Cancel invitation",
+    "revoked": "Invitation for {email} cancelled.",
+    "nextPage": "Next page",
+    "firstPage": "Back to the first page"
+  },
+  "invitation": {
+    "title": "Invitation",
+    "visitorBody": "You are invited to join a clinic. Continue with the email address that received this invitation.",
+    "signIn": "I already have an account",
+    "signUp": "Create an account",
+    "continue": "Continue",
+    "joinTitle": "Join {clinic}",
+    "joinBody": "You are signed in as {email}.",
+    "role": "Your role",
+    "join": "Join",
+    "later": "Not now",
+    "switchAccount": "Sign in with another account"
+  },
+  "invitationEmail": {
+    "subject": "Invitation to join {clinic}",
+    "body": "{inviter} invites you to join {clinic} on Beauty Clinic OS as {role}.",
+    "action": "Open invitation",
+    "note": "This link works for 7 days, once, and only for {email}.",
+    "ignore": "If you do not know the sender, ignore this email."
+  },
   "settings": {
     "title": "Clinic settings",
     "details": "Clinic details",
@@ -208,6 +305,8 @@
     "permissionBody": "Ask the clinic's owner or an admin if you need it.",
     "mfaTitle": "This clinic requires two-factor authentication",
     "mfaBody": "Turn it on in your account, then open this clinic again.",
-    "mfaAction": "Open your account"
+    "mfaAction": "Open your account",
+    "restingTitle": "Your access is not active",
+    "restingBody": "Your branch may have been archived. Contact the owner or an admin of this clinic."
   }
 }

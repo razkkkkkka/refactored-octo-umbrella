@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { expectAccessible, fits, newPerson } from "./support";
 
-for (const path of ["/sign-in", "/sign-up", "/forgot-password", "/reset-password", "/auth/confirm", "/auth/confirm?token_hash=0123456789abcdef0123&type=signup", "/no-such-page"]) {
+for (const path of ["/sign-in", "/sign-up", "/forgot-password", "/reset-password", "/auth/confirm", "/auth/confirm?token_hash=0123456789abcdef0123&type=signup", "/invite", `/invite?token=${"A".repeat(43)}`, "/no-such-page"]) {
   test(`${path} is accessible and fits`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByRole("heading").first()).toBeVisible();

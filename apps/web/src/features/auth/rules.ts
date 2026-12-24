@@ -1,15 +1,15 @@
+import { emailAddress } from "@clinic-os/domain";
 import { z } from "zod";
 import type { ErrorKey } from "../form-state";
 
 const required = (message: ErrorKey) => message;
-export const email = z.string().trim().toLowerCase().min(1, required("required")).pipe(z.email(required("email_invalid")).max(254, required("too_long")));
 /** The upper limit is bcrypt's: longer passwords would be cut off without warning. */
 export const newPassword = z.string().min(10, required("password_short")).refine((p) => new TextEncoder().encode(p).length <= 72, required("too_long"));
 export const code = z.string().transform((s) => s.replace(/\s/g, "")).pipe(z.string().regex(/^\d{6}$/, required("code_invalid")));
 
-export const signInInput = z.object({ email, password: z.string().min(1, required("required")) });
-export const signUpInput = z.object({ fullName: z.string().trim().min(1, required("required")).max(120, required("too_long")), email, password: newPassword });
-export const emailInput = z.object({ email });
+export const signInInput = z.object({ email: emailAddress, password: z.string().min(1, required("required")) });
+export const signUpInput = z.object({ fullName: z.string().trim().min(1, required("required")).max(120, required("too_long")), email: emailAddress, password: newPassword });
+export const emailInput = z.object({ email: emailAddress });
 export const passwordInput = z.object({ password: newPassword });
 export const codeInput = z.object({ code });
 export const linkInput = z.object({ token_hash: z.string().regex(/^[\w-]{16,128}$/), type: z.enum(["signup", "recovery"]) });

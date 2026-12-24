@@ -84,7 +84,7 @@ Three places where the phase order needs a small adjustment. None changes the pr
 | # | Question | Needed by | Working assumption |
 |---|---|---|---|
 | Q2 | Can staff at one branch see customers of another branch of the same clinic? | Phase 2 | Yes: one customer directory per clinic, with sensitive notes restricted |
-| Q3 | Who creates clinic workspaces during the pilot? | Built in 1.4 | Self-service after sign-up. The invitation-only switch follows with invitations (1.6) |
+| Q3 | Who creates clinic workspaces during the pilot? | Built in 1.4 | Self-service after sign-up. The switch for sign-up by invitation only is built (1.6) and off. It lets in invited members of existing clinics; while it is on, a new clinic's owner has no way in |
 | Q4 | Who pays WhatsApp fees? | Phase 3 | Each clinic connects and pays for its own WhatsApp Business account |
 | Q5 | Are clinical records in scope? | Phase 2 | No |
 | Q6 | Must deposits be payable online during the pilot? | Phase 2 | No: a treatment can require a deposit and staff record it (FEATURES, 07) |

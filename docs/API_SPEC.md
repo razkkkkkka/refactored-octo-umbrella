@@ -31,13 +31,13 @@ type Result<T> =
 | `RATE_LIMITED` | Try later |
 | `INTERNAL` | Unexpected; carries a reference ID and no detail |
 
-Lists use cursor pagination, default 25, maximum 100. The list of branches is the exception: it is short and loaded whole. Edits send the `updated_at` they were based on and get `CONFLICT` if someone else changed the record. Creating actions that could be double-submitted accept an idempotency key. Dates are ISO 8601 with offset; money is `{ amountMinor, currency }`.
+Lists use cursor pagination, default 25, maximum 100. The list of branches is the exception: it is short and loaded whole. The cursor is the last row's identifier. Edits send the version they were based on (`updated_at`, or for a member's roles a hash of them) and get `CONFLICT` if someone else changed the record. Creating actions that could be double-submitted accept an idempotency key. Dates are ISO 8601 with offset; money is `{ amountMinor, currency }`.
 
 ## Phase 1 actions
 
 | Action | Permission | Input | Specific failures |
 |---|---|---|---|
-| `signUp`, `signIn`, `signOut`, `resendConfirmation`, `requestPasswordReset` *Built* | none | name, email, password | Same response whether or not the account exists |
+| `signUp`, `signIn`, `signOut`, `resendConfirmation`, `requestPasswordReset` *Built* | none | name, email, password | Same response whether or not the account exists. With `SIGN_UP=invitation`, `signUp` needs an opened invitation to the same address |
 | `openEmailLink` *Built* | none | link token | Used or expired link |
 | `setNewPassword` *Built* | emailed link opened under 15 minutes ago, plus two-factor if set up | password | Weak or unchanged password |
 | `enrolSecondFactor`, `verifySecondFactor`, `removeSecondFactor` *Built* | own account | code | Wrong code |
@@ -45,11 +45,11 @@ Lists use cursor pagination, default 25, maximum 100. The list of branches is th
 | `createClinic` *Built* | signed in, confirmed email, two-factor if set up | name, address, first branch name and time zone. Currency is IDR during the pilot | `CONFLICT` address in use or reserved |
 | `saveClinic` *Built: name* | `organization.manage` | name, version; later defaults and security settings | `CONFLICT` if someone else changed it first (`changed_meanwhile`) |
 | `createBranch`, `updateBranch`, `archiveBranch`, `restoreBranch` *Built* | `branches.manage` for the whole clinic | name, code, time zone, optional phone and address; version for all but `createBranch` | `CONFLICT` code in use, also by an archived branch (`code_taken`); last active branch (`last_branch`); someone else changed it first (`changed_meanwhile`) |
-| `inviteMember` | `members.manage` | email, role, branch or whole organization | `FORBIDDEN` if granting more than own access; `CONFLICT` already a member |
-| `resendInvitation`, `revokeInvitation` | `members.manage` | invitation | |
-| `acceptInvitation` | signed in, matching email | token | `NOT_FOUND` for expired, used or revoked |
-| `setMemberRoles` | `members.manage` | member, assignments | `FORBIDDEN` own roles or more than own access; `CONFLICT` last owner |
-| `suspendMember`, `reactivateMember` | `members.manage` | member | `CONFLICT` last owner |
+| `inviteMember` *Built* | `members.manage` | email, role, branch or whole organization | `FORBIDDEN` if granting more than own access (`beyond_own_access`); `CONFLICT` already a member, already invited, or branch archived. If only the email fails, the invitation is saved and the answer carries a warning |
+| `resendInvitation`, `revokeInvitation` *Built* | `members.manage` | invitation | `FORBIDDEN` if it gives more than own access; `CONFLICT` accepted or cancelled meanwhile. Resending makes a new link; the earlier one stops working |
+| `acceptInvitation` *Built* | signed in, matching email | token | `NOT_FOUND` for expired, used, revoked or someone else's |
+| `setMemberRoles` *Built* | `members.manage` | member, all assignments, version | `FORBIDDEN` own roles or more than own access; `CONFLICT` last owner, branch archived, or someone else changed them first; at least one role |
+| `suspendMember`, `reactivateMember` *Built* | `members.manage` for the whole clinic | member | `FORBIDDEN` oneself, or an owner unless the caller is one; `CONFLICT` last owner |
 | `createRole`, `updateRole`, `deleteRole` | `roles.manage` | name, permissions | `CONFLICT` role in use; Owner role cannot change |
 | `listAuditLog` | `audit.read` | filters, cursor | |
 

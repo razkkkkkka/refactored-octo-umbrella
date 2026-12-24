@@ -16,7 +16,8 @@ begin
   end if;
   if tg_op = 'UPDATE' and new.archived_at is not null and old.archived_at is null then
     -- Serializes archiving within one organization, so two requests cannot archive the last two branches.
-    perform 1 from public.organizations where id = new.organization_id for update;
+    -- "No key": every row that refers to the organization holds a key share on it, and waiting for those would deadlock.
+    perform 1 from public.organizations where id = new.organization_id for no key update;
     if not exists (select from public.branches b
                    where b.organization_id = new.organization_id and b.id <> new.id and b.archived_at is null) then
       raise exception 'an organization needs one active branch' using errcode = 'BC002';
@@ -29,7 +30,7 @@ create trigger check_branch before insert or update on public.branches for each 
 -- Checked at commit, so ownership can be handed over within one transaction.
 create function app.require_owner() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
-  perform 1 from public.organizations where id = old.organization_id for update;
+  perform 1 from public.organizations where id = old.organization_id for no key update;
   if not exists (
     select from public.member_role_assignments a
     join public.roles r on r.id = a.role_id and r.template_key = 'owner'

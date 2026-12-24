@@ -1,13 +1,11 @@
 "use client";
 
 import type { Branch, Timezone } from "@clinic-os/domain";
-import { Alert, Button, Card, Dialog, EmptyState, Field, Input, PageHeader, PanelClose, Select, Sheet, Textarea } from "@clinic-os/ui";
+import { Button, Card, Dialog, EmptyState, Field, Input, PageHeader, PanelClose, Select, Sheet, Textarea } from "@clinic-os/ui";
 import { Plus } from "lucide-react";
-import { unstable_rethrow } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
-import { failed, idle, type FormState } from "../form-state";
-import { FormError, SubmitButton, useFieldError } from "../form";
+import { useState, type ReactNode } from "react";
+import { FormError, SubmitButton, useFieldError, useFormAction, useNotice } from "../form";
 import { TextLink } from "../text-link";
 import { addBranch, archive, restore, saveBranch } from "./actions";
 import { zoneName } from "./zone-name";
@@ -24,13 +22,12 @@ interface Props {
 
 export function Branches({ slug, branches, timezones, archived, search, children }: Props) {
   const t = useTranslations("branches");
-  const [notice, setNotice] = useState({ count: 0, text: "" });
-  const announce = (text: string) => setNotice((n) => ({ count: n.count + 1, text }));
+  const [notice, announce] = useNotice();
   const here = `/${slug}/branches`;
   return (
     <>
       <PageHeader title={t("title")} actions={<BranchSheet slug={slug} timezones={timezones} onDone={(name) => announce(t("added", { name }))} />} />
-      {notice.text ? <Notice key={notice.count}>{notice.text}</Notice> : null}
+      {notice}
       {children}
       <Card className="py-2 md:py-2">
         {branches.length ? (
@@ -62,17 +59,6 @@ export function Branches({ slug, branches, timezones, archived, search, children
   );
 }
 
-/** Takes the focus, because the button that led here may have left the page with its branch. */
-function Notice({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => ref.current?.focus(), []);
-  return (
-    <div ref={ref} tabIndex={-1}>
-      <Alert tone="good">{children}</Alert>
-    </div>
-  );
-}
-
 function BranchSummary({ branch }: { branch: Branch }) {
   const zone = useTranslations("timezones");
   return (
@@ -82,20 +68,6 @@ function BranchSummary({ branch }: { branch: Branch }) {
       {branch.address ? <p className="text-table whitespace-pre-line text-ink-2">{branch.address}</p> : null}
     </div>
   );
-}
-
-/** Runs a form action. When the server cannot be reached, the form stays with everything typed in it. */
-function useBranchAction(action: (state: FormState, form: FormData) => Promise<FormState>, onDone: (form: FormData) => void) {
-  return useActionState(async (state: FormState, form: FormData): Promise<FormState> => {
-    try {
-      const next = await action(state, form);
-      if (next.status === "done") startTransition(() => onDone(form));
-      return next;
-    } catch (error) {
-      unstable_rethrow(error); // Redirects and "not found" travel as errors.
-      return failed("unexpected", Object.fromEntries([...form].filter((entry): entry is [string, string] => typeof entry[1] === "string")));
-    }
-  }, idle);
 }
 
 interface ItemProps {
@@ -131,7 +103,7 @@ function BranchSheet({ slug, timezones, branch, onDone }: { slug: string; timezo
 function BranchForm({ slug, timezones, branch, onDone }: { slug: string; timezones: readonly Timezone[]; branch: Branch | undefined; onDone: (name: string) => void }) {
   const t = useTranslations("branches");
   const zone = useTranslations("timezones");
-  const [state, action] = useBranchAction(branch ? saveBranch.bind(null, slug, branch.id) : addBranch.bind(null, slug), (form) => onDone(String(form.get("name")).trim()));
+  const [state, action] = useFormAction(branch ? saveBranch.bind(null, slug, branch.id) : addBranch.bind(null, slug), (form) => onDone(String(form.get("name")).trim()));
   const error = useFieldError(state);
   const values = state.values ?? { name: branch?.name, code: branch?.code, timezone: branch?.timezone, phone: branch?.phone ?? "", address: branch?.address ?? "", version: branch?.version };
   return (
@@ -191,7 +163,7 @@ function ArchiveDialog({ slug, branch, onDone }: ItemProps) {
 function ArchiveForm({ slug, branch, onDone }: ItemProps) {
   const t = useTranslations("branches");
   const c = useTranslations("common");
-  const [state, action] = useBranchAction(archive.bind(null, slug, branch.id), onDone);
+  const [state, action] = useFormAction(archive.bind(null, slug, branch.id), onDone);
   return (
     <form action={action} className="grid gap-5">
       <FormError state={state} />
@@ -206,7 +178,7 @@ function ArchiveForm({ slug, branch, onDone }: ItemProps) {
 
 function RestoreButton({ slug, branch, onDone }: ItemProps) {
   const t = useTranslations("branches");
-  const [state, action] = useBranchAction(restore.bind(null, slug, branch.id), onDone);
+  const [state, action] = useFormAction(restore.bind(null, slug, branch.id), onDone);
   return (
     <form action={action} className="grid gap-3">
       <FormError state={state} />

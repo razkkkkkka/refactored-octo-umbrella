@@ -33,6 +33,7 @@ const known: Record<string, AppError> = {
   BC002: { code: "CONFLICT", reason: "last_branch" },
   BC003: { code: "VALIDATION", reason: "unknown_timezone" },
   BC004: { code: "NOT_FOUND", reason: "invitation_not_valid" },
+  BC005: { code: "CONFLICT", reason: "branch_archived" },
 };
 
 /** Turns a refusal by the database into an expected failure. Anything unrecognized is a bug, so it is rethrown. */

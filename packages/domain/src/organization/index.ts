@@ -62,10 +62,14 @@ export interface Workspace extends OrganizationSummary {
   /** The clinic asks for two-factor and this session has not passed it. Nothing but the name is available then. */
   secondFactorRequired: boolean;
   branches: { id: string; name: string; code: string; timezone: string }[];
-  /** The caller's roles. No branch means the whole clinic. */
-  access: { role: string; branch: string | null }[];
+  /** The caller's roles. No branch means the whole clinic. A role limited to an archived branch rests. */
+  access: { role: string; branch: string | null; resting: boolean }[];
+  /** Nothing is allowed at the moment, for example because the caller's only branch is archived. */
+  withoutAccess: boolean;
   /** True when the caller holds this permission for the whole clinic. */
   can(permission: PermissionKey): boolean;
+  /** True when the caller holds this permission for the whole clinic or for at least one branch. */
+  canSomewhere(permission: PermissionKey): boolean;
 }
 
 /** Undefined for an address that does not exist and for one the caller does not belong to: they must look the same. */
@@ -82,8 +86,8 @@ export function getWorkspace(db: Database, identity: Identity, slug: string): Pr
       .executeTakeFirst();
     if (!org) return undefined;
 
-    const grants = await sql<{ permission_key: string }>`
-      select permission_key from app.my_grants() where organization_id = ${org.id} and branch_id is null`.execute(tx);
+    const grants = await sql<{ permission_key: string; branch_id: string | null }>`
+      select permission_key, branch_id from app.my_grants() where organization_id = ${org.id}`.execute(tx);
     const branches = await tx
       .selectFrom("branches")
       .select(["id", "name", "code", "timezone"])
@@ -95,22 +99,26 @@ export function getWorkspace(db: Database, identity: Identity, slug: string): Pr
       .selectFrom("member_role_assignments as a")
       .innerJoin("roles as r", "r.id", "a.role_id")
       .leftJoin("branches as b", "b.id", "a.branch_id")
-      .select(["r.name as role", "b.name as branch"])
+      .select(["r.name as role", "b.name as branch", sql<boolean>`b.archived_at is not null`.as("resting")])
       .where("a.organization_id", "=", org.id)
       .where("a.member_id", "=", org.member_id)
       .orderBy("r.name")
       .execute();
 
-    const held = new Set(grants.rows.map((g) => g.permission_key));
+    const somewhere = new Set(grants.rows.map((g) => g.permission_key));
+    const everywhere = new Set(grants.rows.filter((g) => g.branch_id === null).map((g) => g.permission_key));
+    const secondFactorRequired = org.require_mfa && identity.aal !== "aal2";
     return {
       id: org.id,
       slug: org.slug,
       name: org.name,
       version: org.version,
-      secondFactorRequired: org.require_mfa && identity.aal !== "aal2",
+      secondFactorRequired,
       branches,
       access,
-      can: (permission) => held.has(permission),
+      withoutAccess: !secondFactorRequired && somewhere.size === 0,
+      can: (permission) => everywhere.has(permission),
+      canSomewhere: (permission) => somewhere.has(permission),
     };
   });
 }

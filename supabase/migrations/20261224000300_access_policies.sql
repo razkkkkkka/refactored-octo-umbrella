@@ -33,9 +33,12 @@ language sql stable security definer set search_path = '' as $$
   join public.organizations o on o.id = m.organization_id
   join public.member_role_assignments a on a.member_id = m.id
   join public.role_permissions rp on rp.role_id = a.role_id
+  left join public.branches b on b.id = a.branch_id
   where m.user_id = (select auth.uid())
     and m.status = 'active'
     and o.status = 'active'
+    -- A role limited to an archived branch rests until the branch is restored.
+    and b.archived_at is null
     -- Needed if the clinic asks for it, or if the person set it up: a stolen password alone then opens nothing.
     and (app.aal() = 'aal2' or not (o.require_mfa or app.has_second_factor()))
 $$;

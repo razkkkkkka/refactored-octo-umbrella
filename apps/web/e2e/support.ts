@@ -1,8 +1,6 @@
-import { createHash, createHmac, randomBytes, randomUUID } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
-import { createDatabase, type Identity } from "@clinic-os/db";
 import { expect, type BrowserContext, type Page } from "@playwright/test";
-import { clinicDatabaseUrl } from "./fragile";
 
 const mailbox = process.env.MAILBOX_URL ?? "http://127.0.0.1:54324";
 export const password = "kopi-susu-gula-aren";
@@ -38,8 +36,8 @@ export async function signUp(page: Page, email = newEmail(), name = "Ayu Lestari
 }
 
 /** A confirmed, signed-in person, made through the interface. */
-export async function newPerson(page: Page) {
-  const email = await signUp(page);
+export async function newPerson(page: Page, name?: string) {
+  const email = await signUp(page, newEmail(), name);
   await page.goto(linkIn(await readMail(email, /Konfirmasi/)));
   await page.getByRole("button", { name: "Aktifkan akun" }).click();
   await expect(page.getByRole("heading", { name: "Buat klinik" })).toBeVisible();
@@ -98,27 +96,28 @@ export async function newClinic(page: Page, name = "Klinik Ayu") {
   return address;
 }
 
-/** The signed-in person, as the database knows them. */
-async function identityOf(context: BrowserContext): Promise<Identity> {
-  const { session } = await readSession(context);
-  const claims = JSON.parse(Buffer.from(session.access_token.split(".")[1]!, "base64url").toString()) as { sub: string };
-  return { userId: claims.sub, aal: "aal1" };
+export const panel = (page: Page) => page.getByRole("dialog");
+
+/** The first link in the newest invitation to this address. */
+export const invitationLink = async (email: string, nth = 1) => linkIn(await readMail(email, /^Undangan bergabung dengan /, nth));
+
+/** Invites through the interface. Leaves the page on the list of invitations. */
+export async function invite(page: Page, slug: string, email: string, role: string, branch?: string) {
+  await page.goto(`/${slug}/members?status=invitations`);
+  await page.getByRole("button", { name: "Undang anggota" }).click();
+  await panel(page).getByLabel("Email").fill(email);
+  await panel(page).getByLabel("Peran").selectOption({ label: role });
+  if (branch) await panel(page).getByLabel("Berlaku di").selectOption({ label: branch });
+  await panel(page).getByRole("button", { name: "Undang anggota" }).click();
+  await expect(page.getByText(`Undangan dikirim ke ${email}.`)).toBeVisible();
 }
 
-/** Brings a signed-in person into a clinic by invitation, for the whole clinic. Through the database, as there is no page for it until 1.6. */
-export async function join(owner: BrowserContext, slug: string, guest: BrowserContext, guestEmail: string, role: string) {
-  const db = createDatabase({ clinicUrl: clinicDatabaseUrl, platformUrl: clinicDatabaseUrl, maxConnections: 1 });
-  try {
-    const token = randomBytes(32);
-    const hash = createHash("sha256").update(token).digest();
-    const inviter = await identityOf(owner);
-    await db.withUser(inviter, async (tx) => {
-      const { id } = await tx.selectFrom("organizations").select("id").where("slug", "=", slug).executeTakeFirstOrThrow();
-      const { id: roleId } = await tx.selectFrom("roles").select("id").where("organization_id", "=", id).where("template_key", "=", role).executeTakeFirstOrThrow();
-      await tx.insertInto("invitations").values({ organization_id: id, email: guestEmail, token_hash: hash, role_id: roleId, invited_by: inviter.userId }).execute();
-    });
-    await db.withUser(await identityOf(guest), (tx) => tx.selectNoFrom((eb) => eb.fn("app.accept_invitation", [eb.val(hash)]).as("id")).execute());
-  } finally {
-    await db.close();
-  }
+/** Brings a signed-in person into a clinic by invitation, for the whole clinic unless a branch is given. */
+export async function join(owner: BrowserContext, slug: string, guest: BrowserContext, guestEmail: string, role: string, branch?: string) {
+  const [desk, inbox] = [await owner.newPage(), await guest.newPage()];
+  await invite(desk, slug, guestEmail, role, branch);
+  await inbox.goto(await invitationLink(guestEmail));
+  await inbox.getByRole("button", { name: "Gabung" }).click();
+  await expect(inbox).toHaveURL(`/${slug}`);
+  await Promise.all([desk.close(), inbox.close()]);
 }

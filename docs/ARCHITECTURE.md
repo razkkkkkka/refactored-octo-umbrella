@@ -118,6 +118,7 @@ Latest stable on npm on 24 Dec 2026, with one deliberate exception.
 | @supabase/supabase-js / ssr | 2.121.0 / 0.12.7 | Publishable and secret keys, not legacy `anon` / `service_role` |
 | kysely / pg | 0.29.10 / 8.23.1 | |
 | zod | 4.6.7 | |
+| nodemailer | 11.1.0 | Our own emails, over SMTP, so the provider can be chosen at deployment. No dependencies |
 | recharts / @xyflow/react | 3.11.3 / 13.1.0 | React Flow from Phase 6 |
 | @trigger.dev/sdk / openai | 4.9.10 / 7.82.1 | Phases 2 and 3 |
 | vitest / @playwright/test | 5.1.2 / 1.66.1 | |

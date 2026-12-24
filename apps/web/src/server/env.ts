@@ -8,6 +8,10 @@ const schema = z.object({
   PLATFORM_DATABASE_URL: postgresUrl,
   SUPABASE_URL: z.url({ protocol: /^https?$/ }),
   SUPABASE_SECRET_KEY: z.string().startsWith("sb_secret_"),
+  SMTP_URL: z.url({ protocol: /^smtps?$/ }),
+  EMAIL_FROM: z.string().includes("@"),
+  /** "invitation": only someone with an open invitation can create an account. */
+  SIGN_UP: z.enum(["open", "invitation"]).default("open"),
 });
 
 let cached: z.infer<typeof schema> | undefined;

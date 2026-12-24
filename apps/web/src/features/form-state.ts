@@ -7,6 +7,8 @@ export type ErrorKey = keyof Messages["errors"];
 export interface FormState {
   status: "idle" | "error" | "done";
   error?: ErrorKey;
+  /** Saved, but something about it needs attention. */
+  warning?: ErrorKey;
   fields?: Partial<Record<string, ErrorKey>>;
   values?: Record<string, string>;
 }

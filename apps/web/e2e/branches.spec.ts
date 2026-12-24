@@ -1,8 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectAccessible, fits, join, newClinic, newPerson } from "./support";
+import { expectAccessible, fits, join, newClinic, newPerson, panel } from "./support";
 
 const row = (page: Page, name: string) => page.getByRole("listitem").filter({ has: page.getByRole("heading", { name, exact: true }) });
-const panel = (page: Page) => page.getByRole("dialog");
 
 async function openBranches(page: Page, slug: string) {
   await page.goto(`/${slug}/branches`);
@@ -172,7 +171,7 @@ test("people without the permission are told so, and the server refuses them wha
   const desk = await colleague.newPage();
   const email = await newPerson(desk);
   await newPerson(await stranger.newPage());
-  await join(page.context(), slug, colleague, email, "receptionist");
+  await join(page.context(), slug, colleague, email, "Resepsionis");
 
   await desk.goto(`/${slug}/branches`);
   await expect(desk.getByRole("heading", { name: "Anda tidak punya akses ke halaman ini" })).toBeVisible();

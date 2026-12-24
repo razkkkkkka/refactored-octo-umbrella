@@ -2,13 +2,15 @@ import { connect, createServer, type Server, type Socket } from "node:net";
 import { fileURLToPath } from "node:url";
 
 process.loadEnvFile(fileURLToPath(new URL("../.env.local", import.meta.url)));
-export const clinicDatabaseUrl = process.env.CLINIC_DATABASE_URL!;
-const target = new URL(clinicDatabaseUrl);
+const target = new URL(process.env.CLINIC_DATABASE_URL!);
 const through = new URL(target);
 through.hostname = "127.0.0.1";
 through.port = "3002";
 
-export const fragile = { port: 3001, url: "http://127.0.0.1:3001", databaseUrl: through.href };
+export const fragile = { port: 3001, url: "http://127.0.0.1:3001", databaseUrl: through.href, smtpUrl: "smtp://127.0.0.1:3004" }; // Nothing listens there.
+
+/** The same build again, with sign-up by invitation only. It shares the database and, being the same host, the visitor's cookies. */
+export const invitationOnly = { port: 3003, url: "http://127.0.0.1:3003" };
 
 /** The road between that server and the database. */
 export function databaseRoad() {
