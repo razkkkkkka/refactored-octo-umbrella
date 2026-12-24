@@ -1,5 +1,6 @@
 import { Kysely, PostgresDialect, sql, type Transaction } from "kysely";
 import pg from "pg";
+import { connection } from "./connection";
 import type { DB } from "./schema.generated";
 
 export type Tx = Transaction<DB>;
@@ -22,8 +23,8 @@ export interface Database {
 }
 
 export function createDatabase(config: { clinicUrl: string; platformUrl: string; maxConnections?: number }): Database {
-  const connect = (connectionString: string) => {
-    const pool = new pg.Pool({ connectionString, max: config.maxConnections ?? 5, connectionTimeoutMillis: 5_000 });
+  const connect = (address: string) => {
+    const pool = new pg.Pool({ ...connection(address), max: config.maxConnections ?? 5, connectionTimeoutMillis: 5_000 });
     // Without a listener, a dropped idle connection would crash the process. The pool replaces it.
     pool.on("error", () => undefined);
     // The same for a connection in use. Its running query still fails and reports the problem.

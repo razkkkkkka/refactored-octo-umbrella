@@ -35,9 +35,9 @@ The owner works in small, testable increments, reads replies on a phone, and wan
 | 1.6 | Team: list, invite by email, accept, change roles, suspend, reactivate |
 | 1.7 | Roles: list with usage, create, rename, choose permissions, delete |
 
-133 unit and database tests and 90 browser tests passed locally on 24 Dec 2026.
+142 unit and database tests and 90 browser tests passed locally on 24 Dec 2026.
 
-**Not deployed anywhere.** The hosted Supabase project is empty; it was inspected and not changed.
+**Not deployed yet, but prepared:** `DEPLOYMENT.md` has the steps and who does each. The owner wants to open the application on an Android tablet. The hosted Supabase project is still empty.
 
 ## Next: increment 1.8, audit log, security headers, rate limits, monitoring
 

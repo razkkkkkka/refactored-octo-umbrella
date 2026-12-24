@@ -106,6 +106,15 @@ Each is small enough to review alone and leaves the project working.
 
 ## Log
 
+### 24 Dec 2026: preparing the first deployment
+**Done**
+- Connections to any database that is not on the same machine are encrypted and check the server's certificate. Before, a hosted address without extra settings would have been used without encryption.
+- `docs/DEPLOYMENT.md`, `supabase/first-deployment.sql` (random passwords for the two logins, shown once) and the server region, Tokyo.
+
+**Tested:** 142 unit and database tests and 90 browser tests. The preview setup was rehearsed locally at tablet size: sign-up closed, no mail server, an account made the dashboard's way, then sign-in, clinic, team and branches. The password script was run and the old password stopped working.
+
+**Not done:** nothing is deployed; the hosted project is unchanged. The certificate check against Supabase's real server can only be confirmed there (`/api/health`).
+
 ### 24 Dec 2026: increment 1.7
 **Done**
 - Roles page, a tab of Team, for people with `roles.manage` for the whole clinic: what each role allows, how many members have it, how many invitations are open.

@@ -12,6 +12,8 @@ Status: **accepted, 24 Dec 2026**.
 
 A failure in one layer must not be enough to leak data. Hiding something in the interface is never counted as a layer.
 
+**The database connection is encrypted** and checked against Supabase's root certificate, unless the database is on the same machine. Nothing in the address can switch that off.
+
 **Identity is verified, then set per transaction.** The application verifies the session token, opens a transaction, switches to the `authenticated` role and sets the user ID for that transaction only. Pooled connections carry nothing over. Forgetting this step gives a permission error, not open access.
 
 ## Roles and permissions

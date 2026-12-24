@@ -16,6 +16,7 @@ Multi-tenant SaaS that beauty and aesthetic clinics use to run their whole busin
 | Tokens, type, components, states | `docs/DESIGN_SYSTEM.md`, `docs/design/preview.html` |
 | What each module owns and how modules talk | `docs/MODULES.md` |
 | Actions, webhooks, errors | `docs/API_SPEC.md` |
+| How it is deployed, settings, first deployment | `docs/DEPLOYMENT.md` |
 | What is done, tested, incomplete, next | `docs/DEVELOPMENT_PROGRESS.md` |
 
 These files are the source of truth. If code and docs disagree, fix whichever is wrong in the same change. Changing an accepted decision (ADR) needs the owner's agreement first.
